@@ -1,0 +1,31 @@
+{
+  "source": "live-rss",
+  "feedUrl": "https://cosmasonyekwelu.substack.com/feed",
+  "updatedAt": "2026-12-08T12:52:31.032302+00:00",
+  "posts": [
+    {
+      "id": "substack-1",
+      "title": "Anthropic's Engineering Playbook for the Agentic Era",
+      "excerpt": "Inside how a frontier AI lab ships in 2026: verification loops instead of code review, a three-layer rebuild of its agent infrastructure, and a new hiring process.",
+      "date": "Dec 2, 2026",
+      "tag": "Agentic AI",
+      "url": "https://cosmasonyekwelu.substack.com/p/anthropics-engineering-playbook-for"
+    },
+    {
+      "id": "substack-2",
+      "title": "Why 90% of Retail Traders Lose, and How AI Agents Could Change That",
+      "excerpt": "Ninety percent of retail traders lose ninety percent of their capital in ninety days. The problem was never market access. It was behaviour.",
+      "date": "Nov 25, 2026",
+      "tag": "Agentic AI",
+      "url": "https://cosmasonyekwelu.substack.com/p/why-90-of-retail-traders-lose-and"
+    },
+    {
+      "id": "substack-3",
+      "title": "The Deployment Advantage: Why Forward Deployed Engineering Is Winning the AI Era",
+      "excerpt": "Intelligence is now a commodity. The bottleneck shifted to deployment. Here’s what the Forward Deployed Engineer role actually is, why it commands seven-figure compensation.",
+      "date": "Nov 12, 2026",
+      "tag": "Agentic AI",
+      "url": "https://cosmasonyekwelu.substack.com/p/the-deployment-advantage-why-forward"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Design Tokens — "Execution Desk"
+   Dark Mode ("Night Desk") & Light Mode ("Broadsheet Ledger")
+   Edit tokens here to retheme the entire site without touching components.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Typography */
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.72rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: clamp(1.0625rem, 1.3vw, 1.1875rem);
+  --text-xl: clamp(1.25rem, 1.8vw, 1.5rem);
+  --text-2xl: clamp(1.65rem, 3vw, 2.5rem);
+  --text-hero: clamp(2.65rem, 6.2vw, 4.7rem);
+
+  /* Dark Palette — Night Desk */
+  --bg-canvas: #090b0e;
+  --bg-surface: #111419;
+  --bg-elevated: #171c24;
+  --bg-glass: rgba(9, 11, 14, 0.88);
+  --border-hairline: #232833;
+  --border-strong: #353e50;
+
+  --ink-primary: #f3f2ed;
+  --ink-secondary: #a1a9b8;
+  --ink-muted: #8c95a6; /* >= 5.5:1 on #171c24 and >= 6.4:1 on #090b0e */
+
+  --accent: #00e58b;
+  --accent-hover: #21f09d;
+  --accent-soft: rgba(0, 229, 139, 0.12);
+  --accent-border: rgba(0, 229, 139, 0.38);
+  --accent-ink: #05140d; /* 12.6:1 contrast on #00e58b */
+
+  --amber: #f5a623;
+  --amber-soft: rgba(245, 166, 35, 0.13);
+  --amber-border: rgba(245, 166, 35, 0.4);
+  --danger: #ff6369;
+  --danger-soft: rgba(255, 99, 105, 0.12);
+
+  --grid-line: rgba(243, 242, 237, 0.055);
+  --shadow-panel: 0 18px 45px rgba(0, 0, 0, 0.42);
+  --shadow-modal: 0 28px 80px rgba(0, 0, 0, 0.65);
+
+  /* Layout & Radii */
+  --container-max: 1240px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-desk: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-med: 280ms;
+  --dur-slow: 520ms;
+}
+
+/* Light Palette — Broadsheet Ledger */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-canvas: #f4f2ec;
+  --bg-surface: #ffffff;
+  --bg-elevated: #eae6dc;
+  --bg-glass: rgba(244, 242, 236, 0.9);
+  --border-hairline: #d7d1c4;
+  --border-strong: #b3ab9c;
+
+  --ink-primary: #101318;
+  --ink-secondary: #434a59;
+  --ink-muted: #4e5565; /* >= 6.1:1 on #eae6dc and >= 7.5:1 on #ffffff */
+
+  --accent: #00613b;
+  --accent-hover: #004d2f;
+  --accent-soft: rgba(0, 97, 59, 0.08);
+  --accent-border: rgba(0, 97, 59, 0.35);
+  --accent-ink: #ffffff; /* 7.6:1 contrast on #00613b */
+
+  --amber: #945208;
+  --amber-soft: rgba(148, 82, 8, 0.1);
+  --amber-border: rgba(148, 82, 8, 0.35);
+  --danger: #b91c22;
+  --danger-soft: rgba(185, 28, 34, 0.1);
+
+  --grid-line: rgba(16, 19, 24, 0.065);
+  --shadow-panel: 0 12px 32px rgba(16, 19, 24, 0.08);
+  --shadow-modal: 0 24px 64px rgba(16, 19, 24, 0.22);
+}
