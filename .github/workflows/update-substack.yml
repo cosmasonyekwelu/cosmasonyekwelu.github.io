@@ -1,0 +1,132 @@
+name: Sync Substack RSS Feed
+
+on:
+  schedule:
+    # Run every 6 hours to keep Writing section up to date automatically
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-posts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch Substack RSS and write posts.json
+        run: |
+          node << 'EOF'
+          const fs = require("fs");
+
+          const FEED_URL = "https://cosmasonyekwelu.substack.com/feed";
+
+          function decodeEntities(str) {
+            return str
+              .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+              .replace(/<[^>]+>/g, " ")
+              .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+              .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)))
+              .replace(/&amp;/g, "&")
+              .replace(/&lt;/g, "<")
+              .replace(/&gt;/g, ">")
+              .replace(/&quot;/g, '"')
+              .replace(/&apos;/g, "'")
+              .replace(/&rsquo;/g, "\u2019")
+              .replace(/&lsquo;/g, "\u2018")
+              .replace(/&rdquo;/g, "\u201D")
+              .replace(/&ldquo;/g, "\u201C")
+              .replace(/&mdash;/g, "\u2014")
+              .replace(/&ndash;/g, "\u2013")
+              .replace(/&hellip;/g, "\u2026")
+              .replace(/&nbsp;/g, " ")
+              .replace(/\s+/g, " ")
+              .trim();
+          }
+
+          function extractTag(block, tag) {
+            const match = block.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, "i"));
+            return match ? decodeEntities(match[1]) : "";
+          }
+
+          function formatDate(raw) {
+            const d = new Date(raw);
+            if (Number.isNaN(d.getTime())) return "Recent";
+            return d.toLocaleDateString("en-US", {
+              month: "short",
+              day: "numeric",
+              year: "numeric",
+            });
+          }
+
+          function inferTag(title, excerpt) {
+            const text = `${title} ${excerpt}`.toLowerCase();
+            if (/(agent|llm|ai|automation|n8n|claude|openai|prompt)/.test(text)) return "Agentic AI";
+            if (/(career|interview|hire|resume|developer|engineer role|journey)/.test(text)) return "Developer Careers";
+            return "Software Engineering";
+          }
+
+          (async () => {
+            const res = await fetch(FEED_URL, {
+              headers: { Accept: "application/rss+xml, application/xml, text/xml" },
+            });
+            if (!res.ok) {
+              throw new Error(`RSS fetch failed with HTTP ${res.status}`);
+            }
+
+            const xml = await res.text();
+            const items = xml.match(/<item>[\s\S]*?<\/item>/gi) || [];
+
+            const posts = items.slice(0, 4).map((item, idx) => {
+              const title = extractTag(item, "title");
+              const url = extractTag(item, "link") || "https://cosmasonyekwelu.substack.com";
+              const desc = extractTag(item, "description");
+              const excerpt = desc.length > 175 ? `${desc.slice(0, 172).trim()}…` : desc;
+              return {
+                id: `substack-${idx + 1}`,
+                title,
+                excerpt: excerpt || "Read the full dispatch on Substack.",
+                date: formatDate(extractTag(item, "pubDate")),
+                tag: inferTag(title, excerpt),
+                url,
+              };
+            }).filter((p) => Boolean(p.title));
+
+            if (posts.length === 0) {
+              console.log("No RSS items returned; preserving existing posts.json.");
+              process.exit(0);
+            }
+
+            const payload = {
+              source: "live-rss",
+              feedUrl: FEED_URL,
+              updatedAt: new Date().toISOString(),
+              posts,
+            };
+
+            fs.writeFileSync("posts.json", JSON.stringify(payload, null, 2) + "\n", "utf8");
+            console.log(`Wrote ${posts.length} posts to posts.json`);
+          })().catch((err) => {
+            console.error(err);
+            process.exit(1);
+          });
+          EOF
+
+      - name: Commit updated posts.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet posts.json; then
+            echo "No changes to posts.json"
+          else
+            git add posts.json
+            git commit -m "chore: sync latest Substack posts"
+            git push
+          fi

@@ -1,647 +1,833 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cosmas Onyekwelu | Full-Stack Developer & OTC Trader</title>
-  <meta name="description" content="Full-stack developer building web applications, trading platforms, and CRM systems, with hands-on OTC trading experience.">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
-  <link rel="canonical" href="https://cosmasonyekwelu.github.io/">
-  <!-- Preload critical resources -->
+  <title>Cosmas Onyekwelu — Full-Stack Developer, AI Automation &amp; OTC Trader</title>
+  <meta name="description" content="Lagos-based backend-leaning full-stack developer, AI Automation Specialist, and active OTC crypto trader building CRMs, AI agents, and market tooling.">
+  <meta name="author" content="Cosmas Onyekwelu">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#090b0e" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://cosmasonyekwelu.com/">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cosmas Onyekwelu">
+  <meta property="og:url" content="https://cosmasonyekwelu.com/">
+  <meta property="og:title" content="Cosmas Onyekwelu — Full-Stack Developer, AI Automation &amp; OTC Trader">
+  <meta property="og:description" content="Practical software for business, AI agents, and live markets. Backend-leaning full-stack engineering grounded by active OTC trading.">
+  <meta property="og:image" content="https://cosmasonyekwelu.com/assets/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@CosmasOnyekwelu">
+  <meta name="twitter:title" content="Cosmas Onyekwelu — Full-Stack Developer, AI Automation &amp; OTC Trader">
+  <meta name="twitter:description" content="Lagos-based backend-leaning full-stack developer, AI Automation Specialist, and OTC crypto trader.">
+  <meta name="twitter:image" content="https://cosmasonyekwelu.com/assets/images/og-card.png">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/favicon/apple-touch-icon.png">
+
+  <!-- Fonts (Preconnected & Preloaded with display=swap) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" as="style">
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
 
-   <!-- Open Graph / Twitter -->
-  <meta property="og:site_name" content="Cosmas Onyekwelu" />
-  <meta property="og:title" content="Cosmas Onyekwelu | Full-Stack Developer & OTC Trader" />
-  <meta property="og:description" content="Full-stack developer building digital products for business and markets, with hands-on OTC trading experience." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://cosmasonyekwelu.github.io/" />
-  <meta property="og:image" content="https://cosmasonyekwelu.github.io/assets/og-card.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Cosmas Onyekwelu | Full-Stack Developer & OTC Trader" />
-  <meta name="twitter:description" content="Full-stack developer building digital products for business and markets, with hands-on OTC trading experience." />
-  <meta name="twitter:image" content="https://cosmasonyekwelu.github.io/assets/og-card.png" />
-
-
-    <!-- Favicon -->
-  <link rel="icon" type="image/png" href="/assets/image.png" sizes="32x32">
-  
-  <!-- Load non-critical resources -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <!-- Inline critical CSS -->
-  <style>
-    /* Critical CSS - Above the fold styles */
-    :root {
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --bg-light: #ffffff;
-      --bg-dark: #0f172a;
-      --text-light: #1e293b;
-      --text-dark: #f8fafc;
-      --border-light: #e2e8f0;
-      --border-dark: #334155;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      line-height: 1.6;
-      background: var(--bg-light);
-      color: var(--text-light);
-      transition: background-color 0.3s, color 0.3s;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1rem;
-    }
-
-    /* Header styles */
-    .header {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      z-index: 1000;
-      transition: all 0.3s;
-    }
-
-    .theme-option {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.3s ease;
-      color: white;
-      font-size: 1rem;
-    }
-
-    .theme-option:hover {
-      transform: scale(1.1);
-    }
-
-    .theme-option.active {
-      box-shadow: 0 0 0 2px var(--primary);
-    }
-
-    .theme-blue {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-    }
-
-    .theme-black {
-      background: linear-gradient(135deg, #000000, #333333);
-    }
-
-    /* Hero section */
-    .hero {
-      padding: 8rem 0 4rem;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-    }
-
-    .hero-content {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2rem;
-      align-items: center;
-    }
-
-    .hero-title {
-      font-size: clamp(2.5rem, 5vw, 4rem);
-      font-weight: 700;
-      line-height: 1.2;
-      margin-bottom: 1rem;
-    }
-
-    .hero-title span {
-      color: var(--primary);
-    }
-
-    .hero-subtitle {
-      font-size: clamp(1.25rem, 3vw, 1.5rem);
-      color: var(--text-light);
-      margin-bottom: 1.5rem;
-      font-weight: 500;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.5rem;
-      border-radius: 0.5rem;
-      text-decoration: none;
-      font-weight: 500;
-      transition: all 0.3s;
-      border: none;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: white;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-      transform: translateY(-2px);
-    }
-
-    .btn-secondary {
-      background: transparent;
-      color: var(--text-light);
-      border: 2px solid var(--border-light);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--primary);
-      transform: translateY(-2px);
-    }
-
-    /* Mobile styles */
-    @media (max-width: 768px) {
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background: var(--bg-light);
-        flex-direction: column;
-        padding: 1rem;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  <!-- Prevent theme flash: honor localStorage or prefers-color-scheme before paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("desk-theme");
+        var mode =
+          saved === "light" || saved === "dark"
+            ? saved
+            : window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+        document.documentElement.setAttribute("data-theme", mode);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
       }
+    })();
+  </script>
 
-      .nav-links.active {
-        display: flex;
-      }
-
-      .mobile-menu-toggle {
-        display: flex;
-      }
-
-      .hero-actions {
-        flex-direction: column;
-      }
-
-      .btn {
-        width: 100%;
-        justify-content: center;
-      }
-
-      .theme-selector {
-        top: 0.75rem;
-        right: 3.2rem;
-        gap: 0.3rem;
-        padding: 0.3rem;
-      }
-
-      .theme-option {
-        width: 32px;
-        height: 32px;
-      }
+  <!-- JSON-LD Person Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Cosmas Onyekwelu",
+      "url": "https://cosmasonyekwelu.com/",
+      "email": "mailto:onyecosmas@gmail.com",
+      "image": "https://cosmasonyekwelu.com/assets/images/cosmas-portrait.webp",
+      "jobTitle": "Full-Stack Developer, AI Automation Specialist & OTC Crypto Trader",
+      "description": "Lagos-based backend-leaning full-stack developer, AI Automation Specialist, and active OTC crypto trader building CRMs, AI agents, and trading systems.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Lagos",
+        "addressCountry": "NG"
+      },
+      "knowsAbout": [
+        "Full-Stack Web Development",
+        "Backend Architecture",
+        "AI Automation",
+        "AI Agents",
+        "n8n Workflow Automation",
+        "OTC Cryptocurrency Trading",
+        "Node.js",
+        "Python",
+        "FastAPI",
+        "Trading Systems"
+      ],
+      "sameAs": [
+        "https://github.com/cosmasonyekwelu",
+        "https://www.linkedin.com/in/cosmasonyekwelu",
+        "https://x.com/CosmasOnyekwelu",
+        "https://cosmasonyekwelu.substack.com",
+        "https://medium.com/@cosmasonyekwelu",
+        "https://www.instagram.com/cosmasonyekwelu",
+        "https://www.tiktok.com/@cosmasonyekwelu",
+        "https://www.facebook.com/cosmasonyekwelu"
+      ]
     }
+  </script>
 
-    @media (max-width: 400px) {
-      .nav {
-        gap: 0.5rem;
-      }
-
-      .nav-controls {
-        gap: 0.5rem;
-      }
-
-      .theme-selector {
-        right: 4rem;
-      }
-
-      .theme-option {
-        width: 30px;
-        height: 30px;
-      }
-
-      .hero-title {
-        font-size: 1.9rem;
-        line-height: 1.15;
-      }
-    }
-  </style>
-  
-  <!-- Deferred CSS -->
-  <link rel="stylesheet" href="styles.css">
+  <!-- Modular Static Stylesheets -->
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/sections.css">
 </head>
 <body>
-  <!-- Theme Selector -->
-  <div class="theme-selector" role="group" aria-label="Theme selector">
-    <button type="button" class="theme-option theme-blue active" data-theme="blue" title="Blue Theme" aria-label="Switch to blue theme" aria-pressed="true">
-      <i class="fas fa-palette"></i>
-    </button>
-    <button type="button" class="theme-option theme-black" data-theme="black" title="Black Theme" aria-label="Switch to black theme" aria-pressed="false">
-      <i class="fas fa-moon"></i>
-    </button>
-  </div>
-
-  <!-- Skip link for accessibility -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Header with navigation -->
-  <header class="header">
-    <div class="container">
-      <nav class="nav">
-        <a href="#" class="logo">Cosmas<span>.</span></a>  
-        <ul class="nav-links">
-          <li><a href="#about" class="nav-link">About</a></li>
-          <li><a href="#skills" class="nav-link">Skills</a></li>
-          <li><a href="#projects" class="nav-link">Projects</a></li>
-          <li><a href="#contact" class="nav-link">Contact</a></li>
-          
-        </ul>
-        
-        <div class="nav-controls">
-          <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle mobile menu" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
+  <!-- Global Sticky Header + Top Desk Telemetry Bar -->
+  <header class="site-header">
+    <div class="telemetry-bar">
+      <div class="container telemetry-inner">
+        <div class="telemetry-left">
+          <span class="desk-open-pill">
+            <span class="status-dot is-pulse" aria-hidden="true"></span>
+            <span>DESK: OPEN</span>
+          </span>
+          <span class="telemetry-clock" id="lagosClock">LAGOS, NG · WAT</span>
+        </div>
+        <button type="button" class="telemetry-cmd-btn" data-open-cmd>
+          <span>QUICK BLOTTER</span>
+          <kbd class="kbd">⌘K</kbd>
+        </button>
+      </div>
+    </div>
+
+    <nav class="container nav-bar" aria-label="Primary Navigation">
+      <a href="#top" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">CO</span>
+        <span class="brand-text">
+          <span class="brand-name">Cosmas Onyekwelu</span>
+          <span class="brand-sub" aria-hidden="true">ENG // AI // OTC</span>
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#capabilities" class="nav-link">Capabilities</a></li>
+        <li><a href="#work" class="nav-link">Work</a></li>
+        <li><a href="#stack" class="nav-link">Stack</a></li>
+        <li><a href="#writing" class="nav-link">Writing</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <button type="button" class="nav-cmd-trigger" data-open-cmd title="Open Command Palette (Cmd/Ctrl + K)">
+          <span>Menu</span>
+          <kbd class="kbd" aria-hidden="true">⌘K</kbd>
+        </button>
+
+        <button
+          type="button"
+          id="themeToggle"
+          class="icon-btn"
+          aria-label="Switch to Broadsheet Light Mode"
+          aria-pressed="false"
+        >
+          <svg data-icon-sun width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg data-icon-moon hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="mobileMenuToggle"
+          class="icon-btn mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileNavDrawer"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileNavDrawer" class="mobile-drawer">
+      <div class="container" style="padding-inline:0">
+        <a href="#capabilities" class="mobile-drawer-link"><span>Capabilities</span><span style="color:var(--ink-muted)">01</span></a>
+        <a href="#work" class="mobile-drawer-link"><span>Selected Work</span><span style="color:var(--ink-muted)">02</span></a>
+        <a href="#stack" class="mobile-drawer-link"><span>Stack Matrix</span><span style="color:var(--ink-muted)">03</span></a>
+        <a href="#writing" class="mobile-drawer-link"><span>Writing &amp; AI Sprint</span><span style="color:var(--ink-muted)">04</span></a>
+        <a href="#about" class="mobile-drawer-link"><span>About</span><span style="color:var(--ink-muted)">05</span></a>
+        <a href="#contact" class="mobile-drawer-link"><span>Contact</span><span style="color:var(--ink-muted)">06</span></a>
+
+        <div class="mobile-drawer-actions">
+          <button type="button" class="btn btn-secondary btn-sm" data-open-cmd>Quick Menu ⌘K</button>
+          <button type="button" class="btn btn-primary btn-sm" data-copy-email>
+            <span data-copy-label>Copy Email</span>
           </button>
         </div>
-      </nav>
+      </div>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-      <div class="container">
-        <div class="hero-content">
-          <div class="hero-text">
-            <p class="hero-kicker">Full-Stack Developer with OTC Trading Experience</p>
-            <h1 class="hero-title">Cosmas <span>Onyekwelu</span></h1>
-            <h2 class="hero-subtitle">I build practical software for business and market workflows.</h2>
-            <p class="hero-description">From web apps and CRM systems to trading platforms, I focus on tools that are clear, fast, and useful in real-world environments. I also work as an OTC trader, which keeps my product thinking grounded in live execution.</p>
-            <div class="hero-meta" aria-label="Professional focus areas">
-              <span><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> Product Engineering</span>
-              <span><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Trading Systems</span>
-              <span><i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i> OTC Trading</span>
+    <!-- ==================== 1. HERO ==================== -->
+    <section id="top" class="hero-section desk-grid-bg">
+      <div class="container hero-inner">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-eyebrow">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>FULL-STACK ENGINEER · AI AUTOMATION · OTC TRADER</span>
             </div>
-            <div class="hero-actions">
-              <a href="#contact" class="btn btn-primary">Get In Touch</a>
-            </div>
-          </div>
-          <div class="hero-visual">
-            <div class="profile-image">
-                <img src="/assets/image.png" alt="Cosmas Onyekwelu - Full-Stack Developer and OTC Trader" loading="lazy">
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- About Section -->
-    <section class="section about" id="about">
-      <div class="container">
-        <h2 class="section-title">About Me</h2>
-        <div class="about-content">
-          <div class="about-text">
-            <p>Hello! I'm Cosmas, a full-stack developer focused on building robust, scalable products for business and market-driven teams. With a strong foundation across front-end and back-end technologies, I turn ideas into dependable software with clean, efficient code.</p>
-            <p>Over the years, I've worked on projects ranging from trading dashboards to comprehensive CRM systems. I care about creating products that stay intuitive for users while holding up under the demands of real operations.</p>
-            <p>I also work as an OTC trader, and that hands-on market experience shapes how I think about liquidity, execution, risk, and the tools traders actually need day to day.</p>
-          </div>
-          <div class="about-stats">
-            <div class="stat">
-              <span class="stat-number">25+</span>
-              <span class="stat-label">Projects Completed</span>
-            </div>
-            <div class="stat">
-              <span class="stat-number">4+</span>
-              <span class="stat-label">Years Experience</span>
-            </div>
-            <div class="stat">
-              <span class="stat-number">30+</span>
-              <span class="stat-label">Technologies</span>
-            </div>
-            <div class="stat">
-              <span class="stat-number">15+</span>
-              <span class="stat-label">Happy Clients</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+            <h1 class="hero-title">
+              Cosmas<br>Onyekwelu<span class="hero-title-dot">.</span>
+            </h1>
 
-    <!-- Skills Section -->
-    <section class="section skills" id="skills">
-      <div class="container">
-        <h2 class="section-title">Skills & Technologies</h2>
-        <div class="skills-grid">
-          <div class="skill-category" aria-labelledby="skills-frontend">
-            <h3 id="skills-frontend" class="skill-category-title">Frontend</h3>
-            <div class="skill-items">
-              <span class="skill-item">HTML5</span>
-              <span class="skill-item">CSS3</span>
-              <span class="skill-item">JavaScript</span>
-              <span class="skill-item">React</span>
-              <span class="skill-item">Next.js</span>
-              <span class="skill-item">TypeScript</span>
-              <span class="skill-item">Tailwind CSS</span>
-              <span class="skill-item">Vite</span>
-              <span class="skill-item">TanStack Query</span>
-              <span class="skill-item">Zustand</span>
+            <p class="hero-lead">
+              Practical software for business, agents, and live markets.
+            </p>
+
+            <p class="hero-sub">
+              Lagos-based backend-leaning full-stack developer, AI Automation Specialist,
+              and active OTC crypto trader. I engineer CRMs, autonomous workflows, and
+              market tooling grounded in real execution, risk, and liquidity.
+            </p>
+
+            <div class="hero-cta-row">
+              <span class="magnetic">
+                <a href="#work" class="btn btn-primary">View Selected Work ↘</a>
+              </span>
+              <span class="magnetic">
+                <a href="#contact" class="btn btn-secondary">Get In Touch ↗</a>
+              </span>
+              <button type="button" class="btn btn-ghost" data-open-cmd>
+                Press ⌘K
+              </button>
             </div>
           </div>
 
-          <div class="skill-category" aria-labelledby="skills-backend">
-            <h3 id="skills-backend" class="skill-category-title">Backend</h3>
-            <div class="skill-items">
-              <span class="skill-item">Node.js</span>
-              <span class="skill-item">Express</span>
-              <span class="skill-item">Python</span>
-              <span class="skill-item">Django</span>
-              <span class="skill-item">Django REST Framework</span>
-              <span class="skill-item">FastAPI</span>
-              <span class="skill-item">REST APIs</span>
-              <span class="skill-item">WebSockets</span>
-              <span class="skill-item">MVC Architecture</span>
-            </div>
-          </div>
-
-          <div class="skill-category" aria-labelledby="skills-ai">
-            <h3 id="skills-ai" class="skill-category-title">AI &amp; Automation</h3>
-            <div class="skill-items">
-              <span class="skill-item">OpenAI API</span>
-              <span class="skill-item">Claude AI (Anthropic)</span>
-              <span class="skill-item">n8n Workflow Automation</span>
-              <span class="skill-item">AI Agents</span>
-              <span class="skill-item">Prompt Engineering</span>
-              <span class="skill-item">LLM Integration</span>
-            </div>
-          </div>
-
-          <div class="skill-category" aria-labelledby="skills-database">
-            <h3 id="skills-database" class="skill-category-title">Database</h3>
-            <div class="skill-items">
-              <span class="skill-item">MongoDB</span>
-              <span class="skill-item">PostgreSQL</span>
-              <span class="skill-item">MySQL</span>
-              <span class="skill-item">Redis</span>
-              <span class="skill-item">Pinecone</span>
-              <span class="skill-item">ChromaDB</span>
-              <span class="skill-item">Supabase</span>
-              <span class="skill-item">Mongoose</span>
-              <span class="skill-item">Prisma</span>
-              <span class="skill-item">SQLite</span>
-            </div>
-          </div>
-
-          <div class="skill-category" aria-labelledby="skills-tools">
-            <h3 id="skills-tools" class="skill-category-title">Tools &amp; Others</h3>
-            <div class="skill-items">
-              <span class="skill-item">Git</span>
-              <span class="skill-item">GitHub Actions (CI/CD)</span>
-              <span class="skill-item">Docker</span>
-              <span class="skill-item">AWS</span>
-              <span class="skill-item">Vercel</span>
-              <span class="skill-item">Render</span>
-              <span class="skill-item">Postman</span>
-              <span class="skill-item">Swagger/OpenAPI</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section class="section" id="projects">
-      <div class="container">
-        <h2 class="section-title center">Featured Projects</h2>
-
-        <div class="projects-grid">
-          <!-- Zura CRM Project -->
-          <div class="project-card">
-            <div class="project-image">
-              <img src="/assets/zura-crm.png" alt="Zura CRM – MERN customer relationship manager" loading="lazy">
+          <!-- Live Desk Telemetry Console -->
+          <aside class="desk-console" aria-label="Live desk telemetry console">
+            <div class="desk-console-head">
+              <span style="font-weight:700;color:var(--ink-primary)">&gt;_ DESK_TELEMETRY // 01</span>
+              <span class="market-pill">
+                <span>BTC/USDT</span>
+                <span id="heroMarketPrice" class="market-price">SYNCING...</span>
+                <span id="heroMarketChange" class="market-change" hidden></span>
+                <span id="heroMarketSource" class="badge badge-live" style="font-size:0.58rem;padding:0.14rem 0.4rem">SYNC</span>
+              </span>
             </div>
 
-            <div class="project-content">
-              <h3 class="project-title">Zura CRM</h3>
-              <p class="project-description">
-                Full-stack CRM for SMEs with secure auth (JWT), role-based access, leads & customers,
-                pipeline stages (New / Subscribed / Former), notes/activities, and lightweight analytics.
-                MERN architecture with a clean React UI and a Postman-tested REST API.
-              </p>
+            <div class="desk-console-body">
+              <canvas
+                id="heroSignalCanvas"
+                class="signal-canvas"
+                width="440"
+                height="138"
+                aria-label="Live execution signal and liquidity depth chart"
+              ></canvas>
 
-              <div class="project-tech">
-                <span class="tech-tag">React</span>
-                <span class="tech-tag">Node.js</span>
-                <span class="tech-tag">Express</span>
-                <span class="tech-tag">MongoDB (Mongoose)</span>
-                <span class="tech-tag">JWT Auth</span>
-                <span class="tech-tag">REST API</span>
+              <div class="desk-mini-stats">
+                <div class="desk-mini-card">
+                  <div class="desk-mini-label">AVAILABILITY</div>
+                  <div class="desk-mini-val" style="color:var(--accent);display:flex;align-items:center;gap:0.4rem">
+                    <span class="status-dot" aria-hidden="true"></span>OPEN FOR WORK
+                  </div>
+                </div>
+                <div class="desk-mini-card">
+                  <div class="desk-mini-label">PRIMARY LEAN</div>
+                  <div class="desk-mini-val">Backend + AI Ops</div>
+                </div>
               </div>
 
-              <div class="project-links">
-                <a href="https://zuracrmfront-phz7.vercel.app/" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
-                  <i class="fas fa-external-link-alt"></i> Live Demo
+              <div class="quick-cmd-list">
+                <div class="mono" style="font-size:0.62rem;letter-spacing:0.14em;color:var(--ink-muted)">QUICK COMMANDS</div>
+                <a href="#capabilities" class="quick-cmd-item" data-cursor="run">
+                  <span><span class="quick-cmd-prompt">&gt;</span>run ai-workflow-simulator</span>
+                  <span style="color:var(--accent)" aria-hidden="true">▸</span>
+                </a>
+                <button type="button" class="quick-cmd-item" data-open-case="zura-crm" data-cursor="inspect">
+                  <span><span class="quick-cmd-prompt">&gt;</span>inspect case-study/zura-crm</span>
+                  <span style="color:var(--accent)" aria-hidden="true">↗</span>
+                </button>
+                <button type="button" class="quick-cmd-item" data-copy-email>
+                  <span><span class="quick-cmd-prompt">&gt;</span><span data-copy-label>copy onyecosmas@gmail.com</span></span>
+                  <span style="color:var(--accent)" aria-hidden="true">⧉</span>
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Credible Proof Bar (SSR static markup for zero CLS, hydrated from data.js) -->
+        <div id="heroProofStrip" class="proof-strip" aria-label="Key profile facts">
+          <div class="proof-cell">
+            <div class="proof-label">BASE</div>
+            <div class="proof-value">Lagos, NG (UTC+1)</div>
+          </div>
+          <div class="proof-cell">
+            <div class="proof-label">EDGE</div>
+            <div class="proof-value">Backend × Agents × OTC</div>
+          </div>
+          <div class="proof-cell">
+            <div class="proof-label">SHIPPED</div>
+            <div class="proof-value">3 Live Systems · 2 AI Slots Open</div>
+          </div>
+          <div class="proof-cell">
+            <div class="proof-label">NEXT SPRINT</div>
+            <div class="proof-value">30 AI Products · Jan 1, 2027</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ticker Marquee -->
+      <div class="marquee-wrap" style="min-height:42px" aria-label="Core capabilities marquee">
+        <div id="heroMarqueeTrack" class="marquee-track"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. WHAT I DO (LIVE SIMULATOR) ==================== -->
+    <section id="capabilities" class="section-band">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header-copy">
+            <p class="section-code">01 // WHAT I DO · INTERACTIVE EXECUTION DESK</p>
+            <h2 class="section-title">Three lanes. One execution standard.</h2>
+            <p class="section-desc">
+              Switch between lanes and run the live pipeline trace to inspect how I wire
+              AI agents, backend APIs, and trading-grade reliability together.
+            </p>
+          </div>
+          <span class="badge badge-neutral" style="padding:0.45rem 0.7rem">
+            CLICK ANY NODE TO INSPECT PAYLOAD
+          </span>
+        </div>
+
+        <div class="sim-layout">
+          <div id="simLaneList" class="lane-list" role="tablist" aria-label="Three capability lanes"></div>
+
+          <div class="sim-console">
+            <div class="sim-console-head">
+              <div class="sim-console-meta">
+                <div id="simWorkflowTitle" class="sim-workflow-title"></div>
+                <div id="simWorkflowSub" class="sim-workflow-sub"></div>
+              </div>
+              <button type="button" id="simRunBtn" class="btn btn-primary btn-sm" data-cursor="run">
+                RUN SIMULATION ▸
+              </button>
+            </div>
+
+            <div class="sim-nodes-wrap">
+              <div id="simNodesGrid" class="sim-nodes-grid"></div>
+            </div>
+
+            <div class="sim-inspector">
+              <div class="sim-spec-col">
+                <div>
+                  <div id="simSpecLabel" class="mono" style="font-size:0.65rem;letter-spacing:0.13em;color:var(--accent)"></div>
+                  <p id="simSpecBody" style="margin-top:0.5rem;font-size:0.88rem;color:var(--ink-secondary)"></p>
+                </div>
+                <div class="sim-metric-bar">
+                  <span id="simMetricLabel" style="color:var(--ink-muted)"></span>
+                  <strong id="simMetricVal" style="color:var(--accent)"></strong>
+                </div>
+              </div>
+
+              <div class="sim-json-box">
+                <div class="sim-json-head">
+                  <span>STRUCTURED PAYLOAD</span>
+                  <span id="simJsonLatency"></span>
+                </div>
+                <pre class="sim-json-pre"><code id="simJsonCode"></code></pre>
+              </div>
+            </div>
+
+            <div class="sim-log-box">
+              <div class="sim-log-head">
+                <span>EXECUTION BLOTTER TRACE</span>
+                <span id="simLogTotal"></span>
+              </div>
+              <div id="simLogLines" class="sim-log-lines"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SELECTED WORK ==================== -->
+    <section id="work" class="section-band">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header-copy">
+            <p class="section-code">02 // SELECTED WORK · ORDER-BOOK LEDGER</p>
+            <h2 class="section-title">Shipped systems &amp; open AI slots.</h2>
+            <p class="section-desc">
+              Every project opens as a hash-linkable case study (Problem → What I Built →
+              Stack → Outcome). Hover any row on desktop to switch the live preview plate.
+            </p>
+          </div>
+          <div class="mono" style="display:flex;align-items:center;gap:0.75rem;font-size:0.74rem;color:var(--ink-secondary)">
+            <span style="display:inline-flex;align-items:center;gap:0.4rem"><span class="status-dot"></span>3 LIVE</span>
+            <span style="color:var(--border-strong)">/</span>
+            <span style="display:inline-flex;align-items:center;gap:0.4rem"><span class="status-dot is-amber"></span>2 AI SLOTS</span>
+          </div>
+        </div>
+
+        <div class="work-layout">
+          <div class="ledger-table">
+            <div class="ledger-head" aria-hidden="true">
+              <span>ID</span>
+              <span>SYSTEM</span>
+              <span>DOMAIN</span>
+              <span>STATUS</span>
+              <span style="text-align:right">OPEN</span>
+            </div>
+            <div id="workLedgerBody"></div>
+          </div>
+
+          <aside id="workPreviewCard" class="work-preview-sticky" aria-label="Selected project preview"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. STACK MATRIX ==================== -->
+    <section id="stack" class="section-band">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header-copy">
+            <p class="section-code">03 // STACK MATRIX · PROJECT-LINKED</p>
+            <h2 class="section-title">Tools tied to shipped execution.</h2>
+            <p class="section-desc">
+              Filter by layer or highlight by project to see what powers each build.
+              Select any tool to inspect its production role and linked case studies.
+            </p>
+          </div>
+          <button type="button" id="stackResetBtn" class="btn btn-secondary btn-sm" hidden>
+            Reset Filters ↺
+          </button>
+        </div>
+
+        <div class="stack-top-grid">
+          <div class="stack-panel">
+            <div>
+              <div class="filter-label">FILTER BY LAYER</div>
+              <div id="stackGroupFilters" class="filter-row"></div>
+            </div>
+            <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border-hairline)">
+              <div class="filter-label">HIGHLIGHT BY PROJECT</div>
+              <div id="stackProjectFilters" class="filter-row"></div>
+            </div>
+          </div>
+
+          <aside id="stackInspector" class="stack-panel stack-inspector" aria-label="Technology inspector"></aside>
+        </div>
+
+        <div id="stackLedger" class="stack-ledger"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. WRITING & BUILDING IN PUBLIC ==================== -->
+    <section id="writing" class="section-band">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header-copy">
+            <p class="section-code">04 // WRITING &amp; BUILDING IN PUBLIC</p>
+            <h2 class="section-title">Essays, systems notes &amp; the 2027 AI sprint.</h2>
+            <p class="section-desc">
+              Writing on software engineering, agentic AI, and developer careers—alongside
+              my public 100-day build streak opening with 30 products in 30 days.
+            </p>
+          </div>
+        </div>
+
+        <div class="public-grid">
+          <!-- Substack Feed -->
+          <article class="public-card reveal">
+            <div>
+              <div class="public-card-head">
+                <span>SUBSTACK DISPATCH</span>
+                <span id="substackFeedBadge" class="badge badge-neutral">LOADING...</span>
+              </div>
+
+              <div style="padding:1rem 1.25rem;border-bottom:1px solid var(--border-hairline)">
+                <p style="font-size:0.88rem;color:var(--ink-secondary)">
+                  Field notes on software engineering, agentic AI, and building durable developer careers.
+                </p>
+                <div style="margin-top:0.75rem;display:flex;flex-wrap:wrap;gap:0.4rem">
+                  <span class="chip">Software Engineering</span>
+                  <span class="chip">Agentic AI</span>
+                  <span class="chip">Developer Careers</span>
+                </div>
+              </div>
+
+              <div id="substackPostsList"></div>
+            </div>
+
+            <div class="public-card-foot">
+              <span>cosmasonyekwelu.substack.com</span>
+              <a
+                href="https://cosmasonyekwelu.substack.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-sm"
+              >
+                Read &amp; Subscribe ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- 100 Days of Building with AI Tracker -->
+          <article class="public-card reveal">
+            <div>
+              <div class="public-card-head">
+                <span>PUBLIC CHALLENGE TRACKER</span>
+                <span class="badge badge-slot">LAUNCHES JANUARY 1, 2027</span>
+              </div>
+
+              <div class="challenge-body">
+                <h3 class="display" style="font-size:1.55rem;font-weight:800">100 Days of Building with AI</h3>
+                <p class="mono" style="margin-top:0.25rem;font-size:0.74rem;color:var(--accent)">
+                  Opening Sprint: 30 Products in 30 Days
+                </p>
+                <p style="margin-top:0.65rem;font-size:0.88rem;color:var(--ink-secondary)">
+                  Shipping small, sharp, real-world software every day in public—starting
+                  with 30 focused AI products in 30 consecutive days. Documented daily on X and Substack.
+                </p>
+
+                <div class="countdown-grid" aria-label="Countdown to January 1, 2027">
+                  <div class="countdown-box">
+                    <div id="cdDays" class="countdown-num">--</div>
+                    <div class="countdown-unit">DAYS</div>
+                  </div>
+                  <div class="countdown-box">
+                    <div id="cdHours" class="countdown-num">--</div>
+                    <div class="countdown-unit">HRS</div>
+                  </div>
+                  <div class="countdown-box">
+                    <div id="cdMins" class="countdown-num">--</div>
+                    <div class="countdown-unit">MIN</div>
+                  </div>
+                  <div class="countdown-box">
+                    <div id="cdSecs" class="countdown-num">--</div>
+                    <div class="countdown-unit">SEC</div>
+                  </div>
+                </div>
+
+                <div style="margin-top:1.15rem">
+                  <div class="mono" style="display:flex;justify-content:space-between;gap:0.5rem;font-size:0.68rem">
+                    <span style="color:var(--ink-secondary)">100-DAY STREAK PROGRESS</span>
+                    <strong id="streakProgressLabel" style="color:var(--ink-primary)">0 / 100 DAYS (0%)</strong>
+                  </div>
+                  <div class="progress-track">
+                    <div id="streakProgressFill" class="progress-fill" style="width:3%"></div>
+                  </div>
+                </div>
+
+                <div style="margin-top:1.15rem">
+                  <div class="mono" style="display:flex;justify-content:space-between;gap:0.5rem;font-size:0.64rem;color:var(--ink-muted)">
+                    <span>30-PRODUCT OPENING SPRINT BOARD</span>
+                    <span id="sprintShippedCount">0 / 30 SHIPPED</span>
+                  </div>
+                  <div id="sprintGrid" class="sprint-grid" role="group" aria-label="30 products in 30 days grid"></div>
+
+                  <div class="sprint-inspector">
+                    <div style="min-width:0">
+                      <span id="sprintInspectDay" style="color:var(--accent);font-weight:700;margin-right:0.5rem">DAY 01</span>
+                      <span id="sprintInspectTitle"></span>
+                    </div>
+                    <span id="sprintInspectStatus" class="badge badge-neutral">SCHEDULED</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="public-card-foot">
+              <span>Editable via data.js</span>
+              <a
+                href="https://x.com/CosmasOnyekwelu"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="color:var(--accent);font-weight:700"
+              >
+                Follow on X ↗
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ABOUT ==================== -->
+    <section id="about" class="section-band">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header-copy">
+            <p class="section-code">05 // ABOUT · THREE HONEST PHASES</p>
+            <h2 class="section-title">Builder, trader, back to engineering.</h2>
+            <p class="section-desc">
+              My path isn't one continuous ten-year software streak—it's three distinct
+              chapters that sharpened how I build under real constraints.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <figure class="portrait-card reveal">
+            <div class="portrait-frame">
+              <picture>
+                <source srcset="./assets/images/cosmas-portrait.webp" type="image/webp">
+                <img
+                  src="./assets/images/cosmas-portrait.jpg"
+                  alt="Cosmas Onyekwelu — Full-Stack Developer, AI Automation Specialist, and OTC Crypto Trader in Lagos, Nigeria"
+                  width="720"
+                  height="958"
+                  loading="lazy"
+                  decoding="async"
+                  class="portrait-img"
+                >
+              </picture>
+            </div>
+            <figcaption>
+              <div class="portrait-meta">
+                <strong style="color:var(--ink-primary)">COSMAS ONYEKWELU</strong>
+                <span style="color:var(--ink-secondary)">Lagos, NG</span>
+              </div>
+              <div class="mono" style="margin-top:0.2rem;padding-inline:0.25rem;font-size:0.62rem;letter-spacing:0.12em;color:var(--ink-muted)">
+                BACKEND · AI AUTOMATION · OTC CRYPTO
+              </div>
+            </figcaption>
+          </figure>
+
+          <div id="aboutPhasesList" class="phase-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. CONTACT ==================== -->
+    <section id="contact" class="section-band" style="border-bottom:none">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header-copy">
+            <p class="section-code">06 // CONTACT · INITIATE DISPATCH</p>
+            <h2 class="section-title">Let's build something that actually ships.</h2>
+            <p class="section-desc">
+              Open to backend-leaning full-stack roles, AI automation builds, trading-ops
+              tooling, and practical technical collaborations.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Direct Contact + All 8 Profiles -->
+          <div style="display:flex;flex-direction:column;gap:1.25rem" class="reveal">
+            <div class="contact-panel">
+              <div class="mono" style="display:flex;justify-content:space-between;font-size:0.66rem;color:var(--ink-muted)">
+                <span>DIRECT DESK EMAIL</span>
+                <span style="color:var(--accent);font-weight:700">● ACTIVE</span>
+              </div>
+
+              <a href="mailto:onyecosmas@gmail.com" class="contact-email-link">
+                onyecosmas@gmail.com
+              </a>
+
+              <div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:0.6rem">
+                <button type="button" class="btn btn-primary btn-sm" data-copy-email>
+                  <span data-copy-label>COPY EMAIL</span>
+                </button>
+                <a href="mailto:onyecosmas@gmail.com" class="btn btn-secondary btn-sm">
+                  OPEN MAIL APP ↗
                 </a>
               </div>
-            </div>
-          </div>
 
-          <!-- BTC Transaction Screenshot Generator -->
-          <div class="project-card">
-            <div class="project-image">
-              <img src="/assets/btc-generator.png" alt="Bitcoin Transaction Screenshot Generator – React app" loading="lazy">
-            </div>
-
-            <div class="project-content">
-              <h3 class="project-title">BTC Transaction Screenshot Generator</h3>
-              <p class="project-description">
-                React app that pulls live on-chain data for a BTC address, computes historical USD values,
-                and renders downloadable, device-framed screenshots using <code>html-to-image</code>.
-                Perfect for documentation, UI mockups, and education.
-              </p>
-
-              <div class="project-tech">
-                <span class="tech-tag">React</span>
-                <span class="tech-tag">Vite</span>
-                <span class="tech-tag">Axios</span>
-                <span class="tech-tag">html-to-image</span>
-                <span class="tech-tag">Blockchain.com API</span>
+              <div class="mono" style="margin-top:1rem;padding-top:0.8rem;border-top:1px solid var(--border-hairline);font-size:0.74rem;color:var(--ink-secondary)">
+                Lagos, Nigeria (WAT · UTC+1) · Remote Worldwide
               </div>
+            </div>
 
-              <div class="project-links">
-                <a href="https://bitcoin-transaction-screenshot-gene.vercel.app/" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
-                  <i class="fas fa-external-link-alt"></i> Live Demo
-                </a>
+            <div class="contact-panel">
+              <div class="filter-label">ENGINEERING &amp; WRITING</div>
+              <div id="socialPrimaryList" class="social-primary-list"></div>
+
+              <div class="social-secondary-wrap">
+                <div class="filter-label">SOCIAL &amp; SHORT-FORM</div>
+                <div id="socialSecondaryList" class="social-chips"></div>
               </div>
             </div>
           </div>
 
-          <!-- TwitterPlus Project -->
-          <div class="project-card">
-            <div class="project-image">
-              <img src="/assets/twitterplus.png" alt="TwitterPlus – MERN Twitter/X clone" loading="lazy">
+          <!-- Validated Contact Form (Formspree/Web3Forms + mailto fallback) -->
+          <form id="contactForm" class="contact-panel reveal" novalidate>
+            <div class="mono" style="display:flex;justify-content:space-between;padding-bottom:0.9rem;margin-bottom:1.25rem;border-bottom:1px solid var(--border-hairline);font-size:0.74rem">
+              <strong style="color:var(--ink-primary)">NEW DISPATCH // DIRECT MESSAGE</strong>
+              <span style="color:var(--ink-muted)">AVG REPLY: &lt; 24H</span>
             </div>
 
-            <div class="project-content">
-              <h3 class="project-title">TwitterPlus</h3>
-              <p class="project-description">
-                Full MERN Twitter/X clone: auth, tweets, likes, retweets, follow/unfollow, profiles,
-                search & hashtags, notifications, DMs, dark mode, and a mobile-first UI.
-                Real-time updates via WebSockets and media upload support.
-              </p>
+            <!-- Honeypot spam trap -->
+            <div class="sr-only" aria-hidden="true">
+              <label for="companyWebsite">Company Website</label>
+              <input id="companyWebsite" name="companyWebsite" type="text" tabindex="-1" autocomplete="off">
+            </div>
 
-              <div class="project-tech">
-                <span class="tech-tag">React</span>
-                <span class="tech-tag">Node.js</span>
-                <span class="tech-tag">Express</span>
-                <span class="tech-tag">MongoDB</span>
-                <span class="tech-tag">JWT Auth</span>
-                <span class="tech-tag">Socket.IO</span>
-                <span class="tech-tag">Vite</span>
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="contactName" class="field-label">NAME <span style="color:var(--accent)">*</span></label>
+                <input id="contactName" name="name" type="text" class="field-input" autocomplete="name" placeholder="Ada Okafor" required>
+                <span id="errName" class="field-error" role="alert"></span>
               </div>
 
-              <div class="project-links">
-                <a href="https://twitterplusfront.vercel.app/" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
-                  <i class="fas fa-external-link-alt"></i> Live Demo
-                </a>
+              <div class="field-group">
+                <label for="contactEmail" class="field-label">EMAIL <span style="color:var(--accent)">*</span></label>
+                <input id="contactEmail" name="email" type="email" class="field-input" autocomplete="email" placeholder="ada@company.com" required>
+                <span id="errEmail" class="field-error" role="alert"></span>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Contact Section -->
-    <section class="section contact" id="contact">
-      <div class="container">
-        <h2 class="section-title">Get In Touch</h2>
-        <div class="contact-content">
-          <div class="contact-info">
-            <p class="contact-text">I'm currently available for freelance work and open to new opportunities. If you have a project in mind or just want to say hello, feel free to reach out!</p>
-            
-            <div class="contact-details">
-              <div class="contact-item">
-                <div class="contact-icon">
-                  <i class="fas fa-envelope"></i>
-                </div>
-                <div class="contact-text">
-                  <h3>Email</h3>
-                  <p>onyecosmas@gmail.com</p>
-                </div>
-              </div>
-              
-              <div class="contact-item">
-                <div class="contact-icon">
-                  <i class="fas fa-map-marker-alt"></i>
-                </div>
-                <div class="contact-text">
-                  <h3>Location</h3>
-                  <p>Lagos, Nigeria</p>
-                </div>
-              </div>
+            <div class="field-group" style="margin-top:1rem">
+              <label for="contactTopic" class="field-label">SCOPE / TOPIC</label>
+              <div id="contactTopicChips" class="filter-row" style="margin-bottom:0.25rem"></div>
+              <input id="contactTopic" name="topic" type="text" class="field-input mono" style="font-size:0.78rem" value="AI Automation &amp; Agent Build" required>
             </div>
-            
-            <div class="social-links">
-              <a href="https://github.com/cosmasonyekwelu" class="social-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-github"></i>
-              </a>
-              <a href="https://www.linkedin.com/in/cosmasonyekwelu" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-linkedin-in"></i>
-              </a>
-              <a href="https://twitter.com/CosmasOnyekwelu" class="social-link" aria-label="Twitter" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-twitter"></i>
-              </a>
-              <a href="https://www.instagram.com/cosmasonyekwelu" class="social-link" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-instagram"></i>
-              </a>
-              <a href="https://www.facebook.com/cosmasonyekwelu" class="social-link" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-facebook"></i>
-              </a>
-              <a href="https://medium.com/@cosmasonyekwelu" class="social-link" aria-label="Medium" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-medium"></i>
-              </a>
-              <a href="https://cosmasonyekwelu.substack.com" class="social-link" aria-label="Substack" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-newspaper"></i>
-              </a>
-              <a href="https://www.tiktok.com/@cosmasonyekwelu" class="social-link" aria-label="Tiktok" target="_blank" rel="noopener noreferrer">
-                <i class="fab fa-tiktok"></i>
-              </a>
+
+            <div class="field-group" style="margin-top:1rem">
+              <label for="contactMessage" class="field-label">BRIEF / MESSAGE <span style="color:var(--accent)">*</span></label>
+              <textarea id="contactMessage" name="message" rows="5" class="field-textarea" placeholder="Tell me what you're building, the workflow bottleneck you want solved, or the role you're hiring for..." required></textarea>
+              <span id="errMessage" class="field-error" role="alert"></span>
             </div>
-          </div>
-          
-          <div class="contact-form">
-            <form id="contactForm">
-              <div class="form-group">
-                <label for="name" class="form-label">Name</label>
-                <input type="text" id="name" name="name" class="form-input" autocomplete="name" required>
-              </div>
-              
-              <div class="form-group">
-                <label for="email" class="form-label">Email</label>
-                <input type="email" id="email" name="email" class="form-input" autocomplete="email" required>
-              </div>
-              
-              <div class="form-group">
-                <label for="subject" class="form-label">Subject</label>
-                <input type="text" id="subject" name="subject" class="form-input" autocomplete="off" required>
-              </div>
-              
-              <div class="form-group">
-                <label for="message" class="form-label">Message</label>
-                <textarea id="message" name="message" class="form-textarea" rows="5" required></textarea>
-              </div>
-              
-              <button type="submit" class="btn btn-primary">Send Message</button>
-            </form>
-          </div>
+
+            <div id="contactFormStatus" class="form-status" role="status" aria-live="polite"></div>
+
+            <div class="form-foot">
+              <span class="mono" style="font-size:0.68rem;color:var(--ink-muted)">
+                Honeypot protected · Direct mailto fallback included.
+              </span>
+              <span class="magnetic">
+                <button type="submit" id="contactSubmitBtn" class="btn btn-primary">
+                  SEND DISPATCH →
+                </button>
+              </span>
+            </div>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-text">
-        <p class="copyright">© 2016–2026 Cosmas Onyekwelu. All rights reserved.</p>
-        </div>
-        <div class="footer-links">
-          <a href="#home" class="footer-link">Back to Top</a>
-        </div>
+  <!-- Footer (Strictly © 2026) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="mono">
+        <p style="font-size:0.78rem;font-weight:700;color:var(--ink-primary)">© 2026 Cosmas Onyekwelu</p>
+        <p style="margin-top:0.2rem;font-size:0.68rem;color:var(--ink-muted)">
+          Plain HTML5, CSS3 &amp; Vanilla ES Modules · Lagos, Nigeria
+        </p>
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="btn btn-secondary btn-sm" data-open-cmd>Quick Menu ⌘K</button>
+        <button type="button" id="backToTopBtn" class="btn btn-secondary btn-sm">Back to Top ↑</button>
       </div>
     </div>
   </footer>
 
-  <!-- Load JavaScript after page content -->
-  <script src="script.js" defer></script>
+  <!-- Full-Screen Case Study Overlay (Hash-Linked: #zura-crm, etc.) -->
+  <div
+    id="caseOverlay"
+    class="case-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="caseOverlayTitle"
+    aria-hidden="true"
+  >
+    <div class="case-overlay-bar">
+      <div class="container case-overlay-bar-inner mono" style="font-size:0.74rem">
+        <button type="button" id="caseOverlayClose" class="btn btn-secondary btn-sm">
+          ← Back to Ledger (ESC)
+        </button>
+        <div style="display:flex;align-items:center;gap:0.75rem">
+          <span id="caseOverlayIndex" style="color:var(--ink-muted)">CASE // 01</span>
+          <span id="caseOverlayBadge" class="badge badge-live">LIVE</span>
+        </div>
+      </div>
+    </div>
+    <div id="caseOverlayContent" class="case-overlay-body"></div>
+  </div>
+
+  <!-- Command Palette Modal (Cmd/Ctrl + K) -->
+  <div
+    id="cmdBackdrop"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Desk Command Palette"
+    aria-hidden="true"
+  >
+    <div id="cmdPanel" class="cmd-panel">
+      <div class="cmd-search-bar">
+        <span class="mono" style="color:var(--accent);font-weight:700" aria-hidden="true">&gt;_</span>
+        <input
+          id="cmdInput"
+          type="text"
+          class="cmd-input"
+          placeholder="Jump to section, case study, or quick action..."
+          aria-label="Filter desk commands"
+          autocomplete="off"
+        >
+        <kbd class="kbd">ESC</kbd>
+      </div>
+      <div id="cmdList" class="cmd-list"></div>
+      <div class="cmd-footer">
+        <span>↑↓ SELECT · ↵ RUN</span>
+        <span>CO // EXECUTION BLOTTER</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Toast Feedback -->
+  <div id="deskToast" class="toast" role="status" aria-live="polite">
+    <span class="status-dot" aria-hidden="true"></span>
+    <span id="deskToastText"></span>
+  </div>
+
+  <noscript>
+    <div style="padding:1rem;text-align:center;font-family:monospace;background:#111419;color:#f3f2ed;border-top:1px solid #232833">
+      JavaScript is disabled. Core portfolio details are visible above; reach me directly at
+      <a href="mailto:onyecosmas@gmail.com" style="color:#00e58b;text-decoration:underline">onyecosmas@gmail.com</a>
+      or on <a href="https://github.com/cosmasonyekwelu" style="color:#00e58b;text-decoration:underline">GitHub</a>.
+    </div>
+  </noscript>
+
+  <script type="module" src="./js/main.js"></script>
 </body>
 </html>
