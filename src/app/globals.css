@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-hairline: var(--border-hairline);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-amber-signal: var(--signal-amber);
+  --color-amber-soft: var(--signal-amber-soft);
+  --color-danger: var(--signal-red);
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #090b0e;
+  --bg-surface: #111419;
+  --bg-elevated: #171c24;
+  --border-hairline: #232833;
+  --border-strong: #343c4c;
+  --ink-primary: #f3f2ed;
+  --ink-secondary: #9fa7b6;
+  --ink-muted: #8c95a6;
+  --accent: #00e58b;
+  --accent-soft: rgba(0, 229, 139, 0.12);
+  --accent-ink: #05140d;
+  --signal-amber: #f5a623;
+  --signal-amber-soft: rgba(245, 166, 35, 0.13);
+  --signal-red: #ff6369;
+  --grid-dot: rgba(243, 242, 237, 0.06);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: #f4f2ec;
+  --bg-surface: #ffffff;
+  --bg-elevated: #eae6dc;
+  --border-hairline: #d7d1c4;
+  --border-strong: #b8b0a0;
+  --ink-primary: #101318;
+  --ink-secondary: #434a59;
+  --ink-muted: #4e5565;
+  --accent: #007547;
+  --accent-soft: rgba(0, 117, 71, 0.1);
+  --accent-ink: #ffffff;
+  --signal-amber: #945208;
+  --signal-amber-soft: rgba(148, 82, 8, 0.1);
+  --signal-red: #c21f25;
+  --grid-dot: rgba(16, 19, 24, 0.07);
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Guarantee sticky header never overlaps anchored sections */
+section[id] {
+  scroll-margin-top: 7.5rem;
+}
+
+/* Tabular numerals everywhere mono data appears */
+.font-mono,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural desk grid surface */
+.desk-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-dot) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-dot) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Selection styling */
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Accessible high-contrast focus outlines */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 120;
+  padding: 0.65rem 1.1rem;
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: 0.25rem;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Ticker marquee animation */
+@keyframes desk-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-desk-marquee {
+  display: flex;
+  width: max-content;
+  animation: desk-marquee 38s linear infinite;
+}
+
+.animate-desk-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom cursor hiding only on fine desktop pointer when JS activates it */
+@media (hover: hover) and (pointer: fine) {
+  html.custom-cursor-active,
+  html.custom-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+/* Respect prefers-reduced-motion strictly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-desk-marquee {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
