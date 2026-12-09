@@ -63,6 +63,8 @@ export function prefersReducedMotion() {
 
 /**
  * Accessible Tab focus trap for modal dialogs & full-screen overlays.
+ * Uses getClientRects() (safe for position: fixed/sticky descendants) and pulls
+ * focus back into the dialog if focus somehow starts outside it.
  */
 export function handleFocusTrap(container, event) {
   if (event.key !== "Tab") return;
@@ -71,18 +73,40 @@ export function handleFocusTrap(container, event) {
     container.querySelectorAll(
       'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
     )
-  ).filter((el) => el.offsetParent !== null);
+  ).filter((el) => {
+    const style = window.getComputedStyle(el);
+    return (
+      style.visibility !== "hidden" &&
+      style.display !== "none" &&
+      el.getClientRects().length > 0
+    );
+  });
 
   if (focusable.length === 0) return;
 
   const first = focusable[0];
   const last = focusable[focusable.length - 1];
+  const active = document.activeElement;
 
-  if (event.shiftKey && document.activeElement === first) {
+  if (!container.contains(active)) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+    return;
+  }
+
+  if (event.shiftKey && active === first) {
     event.preventDefault();
     last.focus();
-  } else if (!event.shiftKey && document.activeElement === last) {
+  } else if (!event.shiftKey && active === last) {
     event.preventDefault();
     first.focus();
   }
+}
+
+export function setBackgroundInert(inert) {
+  document
+    .querySelectorAll("header.site-header, main#main-content, footer.site-footer")
+    .forEach((el) => {
+      el.inert = Boolean(inert);
+    });
 }
