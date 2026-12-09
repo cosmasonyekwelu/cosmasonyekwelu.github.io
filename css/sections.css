@@ -851,6 +851,10 @@
 }
 
 /* ---------- 3. Selected Work (Order-Book Ledger + Preview Plate) ---------- */
+.work-filter-bar {
+  margin-bottom: 1.25rem;
+}
+
 .work-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -874,7 +878,7 @@
 
 .ledger-head {
   display: none;
-  grid-template-columns: 44px minmax(0, 2.2fr) minmax(0, 1.1fr) 104px 36px;
+  grid-template-columns: 44px minmax(0, 2.2fr) minmax(0, 1.1fr) 124px 32px;
   gap: 0.75rem;
   padding: 0.68rem 1.25rem;
   border-bottom: 1px solid var(--border-hairline);
@@ -896,6 +900,10 @@
   position: relative;
   border-bottom: 1px solid var(--border-hairline);
   transition: background-color var(--dur-fast) ease;
+}
+
+.ledger-row.is-featured {
+  background: linear-gradient(90deg, var(--accent-soft) 0%, transparent 48%);
 }
 
 .ledger-row:last-child {
@@ -933,9 +941,29 @@
 
 @media (min-width: 680px) {
   .ledger-row-grid {
-    grid-template-columns: 44px minmax(0, 2.2fr) minmax(0, 1.1fr) 104px 36px;
+    grid-template-columns: 44px minmax(0, 2.2fr) minmax(0, 1.1fr) 124px 32px;
     gap: 0.75rem;
   }
+}
+
+.ledger-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.ledger-role-line {
+  margin-top: 0.35rem;
+  font-size: 0.68rem;
+  color: var(--amber);
+}
+
+.ledger-expand-bar {
+  display: flex;
+  justify-content: center;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
 }
 
 .ledger-project-title {

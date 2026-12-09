@@ -2,6 +2,10 @@
  * Central content & configuration file for cosmasonyekwelu.com
  * Edit this file to update projects, stack, workflows, challenge progress,
  * social links, resume link, or the contact form endpoint — no HTML/CSS edits needed.
+ *
+ * NOTE ON PLACEHOLDERS:
+ * Search this file for "[FILL" to find every field waiting for your real details.
+ * Any value containing "[FILL" renders on the page as a subtle "Details coming soon" state.
  */
 
 /**
@@ -42,7 +46,7 @@ export const SITE = {
   proofBar: [
     { label: "BASE", value: "Lagos, NG (UTC+1)" },
     { label: "EDGE", value: "Backend × Agents × OTC" },
-    { label: "SHIPPED", value: "3 Live Systems · 2 AI Slots Open" },
+    { label: "SHIPPED", value: "7 Live Systems · AI Agents & SaaS" },
     { label: "NEXT SPRINT", value: "30 AI Products · Jan 1, 2027" },
   ],
   tickerItems: [
@@ -143,15 +147,15 @@ export const WORKFLOWS = [
     code: "01 // AI AUTOMATION & AGENTS",
     title: "AI Automation & Agents",
     description:
-      "Bounded, schema-validated AI agents and n8n pipelines that connect inbound events directly to business actions—triaging leads, enriching CRM records, and routing exceptions cleanly.",
+      "Bounded, schema-validated AI agents and n8n pipelines that connect inbound events directly to business actions—triaging leads, automating HR & payroll workflows, and routing exceptions cleanly.",
     outcomes: [
       "Strict JSON schema validation on every LLM step",
-      "n8n + FastAPI webhook orchestration with retries & guardrails",
+      "Self-hosted n8n + API webhook orchestration with retries & guardrails",
       "Human-in-the-loop escalation when confidence drops below threshold",
     ],
-    stackTags: ["n8n", "Claude API", "OpenAI", "FastAPI", "PostgreSQL"],
-    workflowTitle: "PIPELINE // INBOUND LEAD → ENRICH → CRM DISPATCH",
-    workflowSubtitle: "Event-driven qualification & automated follow-up trace",
+    stackTags: ["n8n", "OpenAI RAG", "Claude API", "FastAPI", "PostgreSQL"],
+    workflowTitle: "PIPELINE // INBOUND EVENT → RAG / AGENT → OPS DISPATCH",
+    workflowSubtitle: "Event-driven AI qualification & automated workflow trace",
     summaryMetric: { label: "AVG EXECUTION", value: "612ms · 0 manual clicks" },
     nodes: [
       {
@@ -161,7 +165,7 @@ export const WORKFLOWS = [
         service: "n8n / API Gate",
         latencyMs: 38,
         logLine: "RECV POST /hooks/inbound-lead · sig_verified=true · source=web",
-        spec: "Validates webhook signature, rejects spam/honeypot traffic, and normalizes contact metadata.",
+        spec: "Validates webhook signature, rejects spam/honeypot traffic, and normalizes inbound metadata.",
         payload: {
           event: "lead.created",
           company: "Kora Logistics NG",
@@ -173,7 +177,7 @@ export const WORKFLOWS = [
         id: "classify",
         step: "02",
         label: "Agent Classifier",
-        service: "Claude Tool Call",
+        service: "OpenAI / Claude Tool",
         latencyMs: 342,
         logLine: "LLM_EXEC intent=high_value_automation · confidence=0.94 · schema=OK",
         spec: "Runs structured extraction with strict output schema so downstream systems never parse brittle prose.",
@@ -187,13 +191,13 @@ export const WORKFLOWS = [
       {
         id: "sync",
         step: "03",
-        label: "CRM Upsert",
-        service: "Zura API / DB",
+        label: "System Upsert",
+        service: "API / Database",
         latencyMs: 118,
-        logLine: "DB_UPSERT deal_id=ZR-4092 · stage=QUALIFIED · owner=cosmas",
-        spec: "Idempotently creates or updates the CRM contact and writes the structured AI brief to the activity log.",
+        logLine: "DB_UPSERT record_id=ZR-4092 · stage=QUALIFIED · owner=cosmas",
+        spec: "Idempotently creates or updates the target record and writes the structured AI summary to the log.",
         payload: {
-          deal_id: "ZR-4092",
+          record_id: "ZR-4092",
           stage: "QUALIFIED",
           deduped: true,
           latency_ms: 118,
@@ -369,20 +373,251 @@ export const WORKFLOWS = [
 ];
 
 /**
+ * Filter categories displayed above the Order-Book Project Ledger.
+ */
+export const PROJECT_FILTERS = [
+  "ALL",
+  "AI Automation",
+  "Team Project",
+  "Full-Stack",
+  "Marketplace",
+  "Trading Systems",
+];
+
+/**
  * Projects & Case Studies.
- * Each project is linkable directly via its hash: e.g. https://cosmasonyekwelu.com/#zura-crm
- * To publish one of the open AI/automation slots (04 or 05), edit the object below,
- * set status: "LIVE", remove isPlaceholder: true, and add your liveUrl.
+ * Each project is linkable directly via its hash: e.g. https://cosmasonyekwelu.com/#intellihr
+ * Fields marked with "[FILL: ...]" display a clean "Details coming soon" state on the page
+ * until you replace them with your verified details.
  */
 export const PROJECTS = [
   {
-    slug: "zura-crm",
+    slug: "intellihr",
     index: "01",
+    title: "IntelliHR",
+    shortTitle: "IntelliHR",
+    domain: "AI Automation · HR Tech",
+    categoryTags: ["AI Automation", "HR Tech"],
+    featured: true,
+    isTeamProject: false,
+    status: "LIVE",
+    year: "2026",
+    // [FILL] Update with your exact role, e.g. "Solo Build · AI Automation & Full-Stack"
+    role: "[FILL: e.g. solo build]",
+    tagline:
+      "AI-powered HR, attendance, and monthly payroll automation driven by an OpenAI RAG agent and self-hosted n8n.",
+    summary:
+      "Automates HR operations, employee management, attendance logs, and monthly payroll runs using an OpenAI RAG AI agent and self-hosted n8n workflow orchestration.",
+    // [FILL] Replace the third entry with your frontend / backend / database stack
+    primaryStack: [
+      "OpenAI API (RAG)",
+      "n8n (self-hosted)",
+      "[FILL: frontend/backend/database]",
+    ],
+    fullStack: [
+      "OpenAI API (RAG)",
+      "n8n (self-hosted)",
+      "[FILL: frontend/backend/database]",
+    ],
+    liveUrl: "https://intellihr-z83j.vercel.app/",
+    repoUrl: "",
+    thumbnail: "./assets/projects/intellihr.webp",
+    thumbnailAlt:
+      "IntelliHR — AI-powered HR and payroll automation landing page showing AI HR Copilot, Payroll Orchestration, and Workforce Control",
+    thumbnailWidth: 1280,
+    thumbnailHeight: 800,
+    visualVariant: "ai-agent",
+    caseStudy: {
+      problem:
+        "HR administration and monthly payroll workflows are repetitive, manual, and error-prone across employee records, attendance tracking, and routine staff policy inquiries.",
+      whatIBuilt: [
+        "Built automated employee records management, attendance logging, and monthly payroll run workflows.",
+        "Integrated an OpenAI RAG AI agent capable of answering HR questions directly from company knowledge.",
+        "Orchestrated multi-step HR and payroll workflows through a self-hosted n8n instance.",
+      ],
+      architectureNotes: [
+        "Combines an OpenAI Retrieval-Augmented Generation (RAG) agent with self-hosted n8n workflow orchestration.",
+        // [FILL] Add specific backend, vector/database, and n8n webhook notes
+        "[FILL: architecture notes — RAG retrieval layer, database schema, and n8n trigger design]",
+      ],
+      // [FILL] Replace with your verified project outcome
+      outcome: "[FILL: outcome — e.g. workflow time saved, accuracy, or adoption]",
+      highlights: [
+        { label: "Positioning", value: "Featured · AI Automation" },
+        { label: "AI Layer", value: "OpenAI API (RAG Agent)" },
+        { label: "Orchestration", value: "n8n (Self-Hosted)" },
+        { label: "My Role", value: "[FILL: e.g. solo build]" },
+      ],
+    },
+  },
+  {
+    slug: "worknest",
+    index: "02",
+    title: "WorkNest",
+    shortTitle: "WorkNest",
+    domain: "Team Project · SaaS",
+    categoryTags: ["Team Project", "Full-Stack", "SaaS"],
+    featured: false,
+    isTeamProject: true,
+    teamContext: "Team project — Tech Studio Academy internship",
+    // [FILL] Update with actual team size (e.g. "5 engineers & designers")
+    teamSize: "[FILL: team size]",
+    status: "LIVE",
+    year: "2026",
+    role: "My role: Backend Lead + frontend contributions",
+    tagline:
+      "Workspace and task management platform built as a team project during my internship at Tech Studio Academy.",
+    summary:
+      "A collaborative workspace and task management platform delivered as a team internship project at Tech Studio Academy, where I served as Backend Lead and also contributed to both backend and frontend implementation.",
+    // [FILL] Replace with the verified stack used by your WorkNest team
+    primaryStack: ["Team Project", "[FILL: stack]"],
+    fullStack: ["[FILL: stack]"],
+    liveUrl: "https://worknest-silk.vercel.app/",
+    repoUrl: "",
+    thumbnail: "./assets/projects/worknest.webp",
+    thumbnailAlt: "WorkNest web application hero interface",
+    thumbnailWidth: 1280,
+    thumbnailHeight: 800,
+    visualVariant: "crm",
+    caseStudy: {
+      problem:
+        "Teams need a centralized workspace and task management platform to coordinate work reliably across members, with clean API contracts between backend services and the client application.",
+      whatIBuilt: [
+        "Built collaboratively as a Tech Studio Academy internship team project (Team size: [FILL: team size]).",
+        "My role: Backend Lead + frontend contributions.",
+        // [FILL] Detail what you specifically owned on the backend
+        "Backend ownership: [FILL: auth, APIs, database design, etc.]",
+        // [FILL] Detail what you contributed on the frontend
+        "Frontend contributions: [FILL: frontend components, API integration, or UI flows]",
+      ],
+      architectureNotes: [
+        "Delivered collaboratively with cross-functional teammates during the Tech Studio Academy internship.",
+        // [FILL] Add backend stack, schema, and collaboration notes
+        "[FILL: backend architecture, database schema, and API coordination notes]",
+      ],
+      // [FILL] Replace with your verified delivery milestone or outcome
+      outcome: "[FILL: outcome — internship delivery milestone or lessons learned]",
+      highlights: [
+        { label: "Build Type", value: "Team Project (Tech Studio Academy)" },
+        { label: "My Role", value: "Backend Lead + Frontend" },
+        { label: "Team Size", value: "[FILL: team size]" },
+        { label: "Stack", value: "[FILL: stack]" },
+      ],
+    },
+  },
+  {
+    slug: "bambifound",
+    index: "03",
+    title: "BambiFound",
+    shortTitle: "BambiFound",
+    domain: "AI · Startup Marketplace",
+    categoryTags: ["AI", "AI Automation", "Startup Tools", "Marketplace"],
+    featured: false,
+    isTeamProject: false,
+    status: "LIVE",
+    year: "2026",
+    // [FILL] Replace with your exact role on BambiFound
+    role: "[FILL: role]",
+    tagline:
+      "An AI-powered co-founder and talent matching ecosystem for tech startups.",
+    summary:
+      "AI-powered co-founder and talent matching ecosystem helping early-stage tech founders connect with builders and startup opportunities.",
+    // [FILL] Replace with your actual BambiFound stack
+    primaryStack: ["AI Matching", "[FILL: stack]"],
+    fullStack: ["[FILL: stack]"],
+    liveUrl: "https://bambifound.netlify.app/",
+    repoUrl: "",
+    thumbnail: "./assets/projects/bambifound.webp",
+    thumbnailAlt:
+      "BambiFound — AI-powered co-founder and talent matching ecosystem hero with sample builder synergy card",
+    thumbnailWidth: 1280,
+    thumbnailHeight: 800,
+    visualVariant: "ai-agent",
+    caseStudy: {
+      problem:
+        "Tech founders struggle to find the right co-founders and domain talent whose skills, goals, and commitment align with an early-stage build.",
+      whatIBuilt: [
+        "Built an AI-powered co-founder and talent matching ecosystem connecting founders, early-stage startups, and technical/domain builders.",
+        // [FILL] Describe your matching approach, profiles, and onboarding flow
+        "[FILL: matching approach, profiles, onboarding]",
+      ],
+      architectureNotes: [
+        // [FILL] Document your matching logic, API backend, and data layer
+        "[FILL: AI matching architecture, backend services, and database design]",
+      ],
+      // [FILL] Replace with verified outcome
+      outcome: "[FILL: outcome]",
+      highlights: [
+        { label: "Category", value: "AI · Startup Tools · Marketplace" },
+        { label: "My Role", value: "[FILL: role]" },
+        { label: "Stack", value: "[FILL: stack]" },
+        { label: "Hosting", value: "Live on Netlify" },
+      ],
+    },
+  },
+  {
+    slug: "betahouse",
+    index: "04",
+    title: "BETAHOUSE",
+    shortTitle: "BETAHOUSE",
+    domain: "Real Estate · Marketplace",
+    categoryTags: ["Full-Stack", "Marketplace"],
+    featured: false,
+    isTeamProject: false,
+    status: "LIVE",
+    year: "2025",
+    // [FILL] Replace with your verified role on BETAHOUSE
+    role: "[FILL: role]",
+    tagline:
+      "Property browsing and search web app for Nigerian residential listings for sale and rent.",
+    summary:
+      "Real estate property marketplace allowing visitors to browse Nigerian residential listings for sale and rent, filter by location, property type, and bedroom count, sort by price, and navigate paginated listings.",
+    // [FILL] Replace with your verified frontend / backend / database stack
+    primaryStack: ["[FILL: stack]"],
+    fullStack: ["[FILL: stack]"],
+    liveUrl: "https://betahouse-peach.vercel.app/",
+    repoUrl: "",
+    thumbnail: "./assets/projects/betahouse.webp",
+    thumbnailAlt:
+      "BETAHOUSE — property search hero with location, property type, and bedroom filters above residential real estate cards",
+    thumbnailWidth: 1280,
+    thumbnailHeight: 800,
+    visualVariant: "crm",
+    caseStudy: {
+      problem:
+        "Home seekers browsing residential sales and rentals across Nigerian cities need a clean interface to narrow listings by location, property type, bedroom count, and price.",
+      whatIBuilt: [
+        "Public residential property directory displaying For Sale and For Rent listings across Nigerian cities (such as Lagos, Owerri, and Enugu) with Naira pricing, bedroom/bathroom counts, and Featured tags.",
+        "Hero search bar with location input, property type input, and bedroom count stepper, alongside price sorting (Default, High to Low, Low to High), pagination, and a Popular Properties carousel.",
+        "Live listing feed fetched from a hosted properties API with property media served via Cloudinary, plus Sign In and Sign Up routes.",
+        // [FILL] Add backend/auth/persistence features you personally built
+        "[FILL: additional features owned — e.g. auth, favorites persistence, or backend endpoints]",
+      ],
+      architectureNotes: [
+        "Live site serves a Vite-bundled frontend hosted on Vercel consuming a remote `/api/properties` endpoint on Render with Cloudinary image delivery.",
+        // [FILL] Add verified backend framework, database, and schema details
+        "[FILL: backend framework, database, and API implementation details]",
+      ],
+      // [FILL] Replace with verified outcome
+      outcome: "[FILL: outcome]",
+      highlights: [
+        { label: "Domain", value: "Real Estate Listings & Search" },
+        { label: "My Role", value: "[FILL: role]" },
+        { label: "Stack", value: "[FILL: stack]" },
+        { label: "Live Data", value: "Hosted Properties API + Cloudinary" },
+      ],
+    },
+  },
+  {
+    slug: "zura-crm",
+    index: "05",
     title: "Zura CRM",
     shortTitle: "Zura CRM",
     domain: "SME Business Ops",
+    categoryTags: ["Full-Stack", "SaaS"],
+    featured: false,
+    isTeamProject: false,
     status: "LIVE",
-    isPlaceholder: false,
     year: "2025",
     role: "Full-Stack Architecture & Backend Engineering",
     tagline: "Role-gated MERN CRM engineered for lean SME sales pipelines.",
@@ -429,15 +664,18 @@ export const PROJECTS = [
   },
   {
     slug: "btc-transaction-generator",
-    index: "02",
+    index: "06",
     title: "BTC Transaction Screenshot Generator",
     shortTitle: "BTC Tx Generator",
     domain: "On-Chain Utility",
+    categoryTags: ["Trading Systems", "Full-Stack"],
+    featured: false,
+    isTeamProject: false,
     status: "LIVE",
-    isPlaceholder: false,
     year: "2025",
     role: "Creator & Frontend / On-Chain Integration",
-    tagline: "Live on-chain Bitcoin lookup & verifiable device-framed receipt exporter.",
+    tagline:
+      "Live on-chain Bitcoin lookup & verifiable device-framed receipt exporter.",
     summary:
       "React + Vite utility pulling live on-chain data for any BTC address, computing historical USD values, and rendering downloadable device-framed PNGs client-side with html-to-image.",
     primaryStack: ["React", "Vite", "Axios", "html-to-image", "Blockchain API"],
@@ -479,15 +717,18 @@ export const PROJECTS = [
   },
   {
     slug: "twitterplus",
-    index: "03",
+    index: "07",
     title: "TwitterPlus",
     shortTitle: "TwitterPlus",
     domain: "Real-Time Social Engine",
+    categoryTags: ["Full-Stack"],
+    featured: false,
+    isTeamProject: false,
     status: "LIVE",
-    isPlaceholder: false,
     year: "2025",
     role: "Full-Stack & Real-Time Systems Engineer",
-    tagline: "Full MERN X/Twitter clone with Socket.IO live DMs, notifications & feeds.",
+    tagline:
+      "Full MERN X/Twitter clone with Socket.IO live DMs, notifications & feeds.",
     summary:
       "End-to-end social platform built on MERN + Socket.IO featuring JWT auth, tweets, likes, retweets, follow graphs, hashtag search, media uploads, dark mode, and live WebSocket messaging.",
     primaryStack: ["React", "Node.js", "MongoDB", "Socket.IO", "JWT Auth"],
@@ -528,99 +769,6 @@ export const PROJECTS = [
       ],
     },
   },
-  {
-    slug: "ai-lead-ops-agent",
-    index: "04",
-    title: "Autonomous Lead & CRM Ops Agent",
-    shortTitle: "AI Lead Ops Agent",
-    domain: "AI Automation · Open Slot",
-    status: "SLOT_READY",
-    isPlaceholder: true,
-    year: "2026–27",
-    role: "AI Automation Architect (Upcoming Slot)",
-    tagline:
-      "Reserved portfolio slot for an n8n + Claude/OpenAI lead triage & CRM synchronization workflow.",
-    summary:
-      "Intentionally reserved slot for an upcoming shipped AI agent / n8n automation build. Swap the single object in data.js to publish without editing any HTML or CSS.",
-    primaryStack: ["n8n", "Claude API", "OpenAI API", "FastAPI", "PostgreSQL"],
-    fullStack: [
-      "n8n Workflow Automation",
-      "Claude AI (Anthropic)",
-      "OpenAI API",
-      "AI Agents",
-      "Python",
-      "FastAPI",
-      "PostgreSQL",
-    ],
-    liveUrl: "",
-    repoUrl: "",
-    visualVariant: "ai-agent",
-    caseStudy: {
-      problem:
-        "[OPEN SLOT — Replace in data.js when ready] Inbound SME leads arrive across email, web forms, and messaging apps with unstructured context—forcing manual triage and slow CRM entry.",
-      whatIBuilt: [
-        "Slot prepared for webhook-triggered n8n orchestration piping inbound events into schema-constrained Claude/OpenAI classification.",
-        "Slot prepared for deterministic tool-calling guardrails, confidence gates, and automated CRM record creation + draft replies.",
-      ],
-      architectureNotes: [
-        "Edit the `ai-lead-ops-agent` object inside `data.js`, set `status: 'LIVE'` and `isPlaceholder: false`, and paste your live demo or Loom walkthrough URL.",
-      ],
-      outcome:
-        "Pre-wired across the Order-Book Ledger, Stack Matrix, Command Palette, and `#ai-lead-ops-agent` hash route so publishing takes under two minutes.",
-      highlights: [
-        { label: "Slot Status", value: "Open · Ready in data.js" },
-        { label: "Target Stack", value: "n8n · Claude · FastAPI" },
-        { label: "Category", value: "AI Automation & Agents" },
-        { label: "Hash Route", value: "#ai-lead-ops-agent" },
-      ],
-    },
-  },
-  {
-    slug: "otc-desk-alert-agent",
-    index: "05",
-    title: "OTC Desk Quote & Risk Automation",
-    shortTitle: "OTC Quote Agent",
-    domain: "Trading + AI · Open Slot",
-    status: "SLOT_READY",
-    isPlaceholder: true,
-    year: "2026–27",
-    role: "Systems & Trading Automation (Upcoming Slot)",
-    tagline:
-      "Reserved portfolio slot for an OTC spread monitor, settlement tracker, and AI-assisted desk bot.",
-    summary:
-      "Intentionally reserved slot for a trading + AI automation project combining live market feeds, spread rules, and automated counterparty notifications.",
-    primaryStack: ["Python", "FastAPI", "WebSockets", "Redis", "AI Agents"],
-    fullStack: [
-      "Python",
-      "FastAPI",
-      "WebSockets",
-      "Redis",
-      "PostgreSQL",
-      "AI Agents",
-      "n8n Workflow Automation",
-    ],
-    liveUrl: "",
-    repoUrl: "",
-    visualVariant: "otc-automation",
-    caseStudy: {
-      problem:
-        "[OPEN SLOT — Replace in data.js when ready] Active OTC desks track live spot prices, FX spreads, counterparty caps, and on-chain confirmations across disconnected apps.",
-      whatIBuilt: [
-        "Slot prepared for WebSocket price ingestion, Redis spread-threshold alerts, and structured settlement verification summaries.",
-      ],
-      architectureNotes: [
-        "Update the `otc-desk-alert-agent` object in `data.js` with your real architecture notes and live/demo link.",
-      ],
-      outcome:
-        "Ready to promote to a live case study directly from `data.js` with zero layout edits.",
-      highlights: [
-        { label: "Slot Status", value: "Open · Ready in data.js" },
-        { label: "Target Stack", value: "Python · WebSockets · Redis" },
-        { label: "Category", value: "Trading Systems × AI" },
-        { label: "Hash Route", value: "#otc-desk-alert-agent" },
-      ],
-    },
-  },
 ];
 
 export const STACK_GROUPS = [
@@ -655,39 +803,39 @@ export const STACK_ITEMS = [
   // Backend
   { id: "nodejs", name: "Node.js", group: "Backend", tier: "core", usage: "Primary JavaScript runtime for production REST APIs and real-time socket servers.", projectSlugs: ["zura-crm", "twitterplus"] },
   { id: "express", name: "Express", group: "Backend", tier: "core", usage: "Middleware-driven REST APIs with JWT verification and RBAC enforcement.", projectSlugs: ["zura-crm", "twitterplus"] },
-  { id: "python", name: "Python", group: "Backend", tier: "core", usage: "Backend services, data scripts, trading utilities, and AI agent runtimes.", projectSlugs: ["ai-lead-ops-agent", "otc-desk-alert-agent"] },
-  { id: "fastapi", name: "FastAPI", group: "Backend", tier: "core", usage: "Typed async Python APIs for LLM services, webhooks, and market feeds.", projectSlugs: ["ai-lead-ops-agent", "otc-desk-alert-agent"] },
-  { id: "django", name: "Django & DRF", group: "Backend", tier: "production", usage: "Structured relational backends, admin ops, and business REST APIs.", projectSlugs: ["zura-crm"] },
-  { id: "websockets", name: "WebSockets / Socket.IO", group: "Backend", tier: "core", usage: "Bi-directional live notifications, DMs, and real-time market tick delivery.", projectSlugs: ["twitterplus", "otc-desk-alert-agent"] },
+  { id: "python", name: "Python", group: "Backend", tier: "core", usage: "Backend services, data scripts, trading utilities, and AI agent runtimes.", projectSlugs: [] },
+  { id: "fastapi", name: "FastAPI", group: "Backend", tier: "core", usage: "Typed async Python APIs for LLM services, webhooks, and market feeds.", projectSlugs: [] },
+  { id: "django", name: "Django & DRF", group: "Backend", tier: "production", usage: "Structured relational backends, admin ops, and business REST APIs.", projectSlugs: [] },
+  { id: "websockets", name: "WebSockets / Socket.IO", group: "Backend", tier: "core", usage: "Bi-directional live notifications, DMs, and real-time market tick delivery.", projectSlugs: ["twitterplus"] },
   { id: "rest-mvc", name: "REST & MVC Architecture", group: "Backend", tier: "core", usage: "Clean controller/service layering, predictable error contracts, and auth flows.", projectSlugs: ["zura-crm", "btc-transaction-generator", "twitterplus"] },
 
   // AI & Automation
-  { id: "claude", name: "Claude AI (Anthropic)", group: "AI & Automation", tier: "core", usage: "Structured reasoning, tool-use agents, and high-precision document/lead extraction.", projectSlugs: ["ai-lead-ops-agent"] },
-  { id: "openai", name: "OpenAI API", group: "AI & Automation", tier: "core", usage: "JSON-mode pipelines, embeddings, classification, and production LLM workflows.", projectSlugs: ["ai-lead-ops-agent"] },
-  { id: "n8n", name: "n8n Workflow Automation", group: "AI & Automation", tier: "core", usage: "Event-driven multi-step automation stitching webhooks, CRMs, APIs, and LLMs.", projectSlugs: ["ai-lead-ops-agent", "otc-desk-alert-agent"] },
-  { id: "ai-agents", name: "AI Agents & Tool Calling", group: "AI & Automation", tier: "core", usage: "Bounded autonomous loops with validation gates and human-in-the-loop fallbacks.", projectSlugs: ["ai-lead-ops-agent", "otc-desk-alert-agent"] },
-  { id: "prompt-eng", name: "Prompt Engineering & Evals", group: "AI & Automation", tier: "production", usage: "Deterministic system specs, schema enforcement, and low-hallucination prompts.", projectSlugs: ["ai-lead-ops-agent"] },
+  { id: "openai", name: "OpenAI API (RAG)", group: "AI & Automation", tier: "core", usage: "RAG knowledge agents, JSON-mode pipelines, embeddings, and production LLM workflows.", projectSlugs: ["intellihr"] },
+  { id: "n8n", name: "n8n Workflow Automation", group: "AI & Automation", tier: "core", usage: "Self-hosted multi-step orchestration stitching webhooks, HR/payroll runs, CRMs, and LLMs.", projectSlugs: ["intellihr"] },
+  { id: "claude", name: "Claude AI (Anthropic)", group: "AI & Automation", tier: "core", usage: "Structured reasoning, tool-use agents, and high-precision document/lead extraction.", projectSlugs: [] },
+  { id: "ai-agents", name: "AI Agents & Tool Calling", group: "AI & Automation", tier: "core", usage: "Bounded autonomous loops with validation gates and human-in-the-loop fallbacks.", projectSlugs: ["intellihr", "bambifound"] },
+  { id: "prompt-eng", name: "Prompt Engineering & Evals", group: "AI & Automation", tier: "production", usage: "Deterministic system specs, schema enforcement, and low-hallucination prompts.", projectSlugs: ["intellihr"] },
 
   // Frontend
   { id: "html-css-js", name: "HTML5 · CSS3 · Modern JS", group: "Frontend", tier: "core", usage: "Framework-free web standards, fluid layouts, View Transitions, and high-speed UX.", projectSlugs: ["btc-transaction-generator"] },
   { id: "react", name: "React", group: "Frontend", tier: "core", usage: "Component architecture for operational dashboards, tools, and real-time feeds.", projectSlugs: ["zura-crm", "btc-transaction-generator", "twitterplus"] },
-  { id: "nextjs", name: "Next.js & TypeScript", group: "Frontend", tier: "core", usage: "Type-safe full-stack web apps and structured API/UI contracts.", projectSlugs: ["zura-crm", "ai-lead-ops-agent"] },
-  { id: "tailwind", name: "Tailwind CSS", group: "Frontend", tier: "production", usage: "Rapid responsive UI composition for product interfaces.", projectSlugs: ["zura-crm"] },
-  { id: "vite", name: "Vite", group: "Frontend", tier: "production", usage: "Fast client-side builds for focused single-purpose tools and SPAs.", projectSlugs: ["btc-transaction-generator", "twitterplus"] },
-  { id: "state", name: "TanStack Query & Zustand", group: "Frontend", tier: "production", usage: "Server-cache synchronization and predictable lightweight client state.", projectSlugs: ["zura-crm", "twitterplus"] },
+  { id: "nextjs", name: "Next.js & TypeScript", group: "Frontend", tier: "core", usage: "Type-safe full-stack web apps and structured API/UI contracts.", projectSlugs: [] },
+  { id: "tailwind", name: "Tailwind CSS", group: "Frontend", tier: "production", usage: "Rapid responsive UI composition for product interfaces.", projectSlugs: [] },
+  { id: "vite", name: "Vite", group: "Frontend", tier: "production", usage: "Fast client-side builds for focused single-purpose tools and SPAs.", projectSlugs: ["btc-transaction-generator", "twitterplus", "betahouse"] },
+  { id: "state", name: "TanStack Query & Zustand", group: "Frontend", tier: "production", usage: "Server-cache synchronization and predictable lightweight client state.", projectSlugs: [] },
 
   // Databases
-  { id: "postgresql", name: "PostgreSQL", group: "Databases", tier: "core", usage: "Primary relational store for transactional integrity, reporting, and audit trails.", projectSlugs: ["ai-lead-ops-agent", "otc-desk-alert-agent"] },
+  { id: "postgresql", name: "PostgreSQL", group: "Databases", tier: "core", usage: "Primary relational store for transactional integrity, reporting, and audit trails.", projectSlugs: [] },
   { id: "mongodb", name: "MongoDB & Mongoose", group: "Databases", tier: "core", usage: "Flexible document modeling for CRM records, activity logs, and social graphs.", projectSlugs: ["zura-crm", "twitterplus"] },
-  { id: "redis", name: "Redis", group: "Databases", tier: "production", usage: "Rate limiting, pub/sub messaging, low-latency market state, and job queues.", projectSlugs: ["otc-desk-alert-agent"] },
-  { id: "supabase-prisma", name: "Supabase & Prisma", group: "Databases", tier: "production", usage: "Type-safe Postgres migrations, auth integration, and rapid SaaS shipping.", projectSlugs: ["ai-lead-ops-agent"] },
-  { id: "vectors", name: "Pinecone & ChromaDB", group: "Databases", tier: "specialized", usage: "Semantic retrieval and memory stores for RAG and agent knowledge bases.", projectSlugs: ["ai-lead-ops-agent"] },
+  { id: "redis", name: "Redis", group: "Databases", tier: "production", usage: "Rate limiting, pub/sub messaging, low-latency market state, and job queues.", projectSlugs: [] },
+  { id: "supabase-prisma", name: "Supabase & Prisma", group: "Databases", tier: "production", usage: "Type-safe Postgres migrations, auth integration, and rapid SaaS shipping.", projectSlugs: [] },
+  { id: "vectors", name: "Pinecone & ChromaDB", group: "Databases", tier: "specialized", usage: "Semantic retrieval and memory stores for RAG and agent knowledge bases.", projectSlugs: [] },
   { id: "sql-other", name: "MySQL & SQLite", group: "Databases", tier: "specialized", usage: "Relational integrations and lightweight local/edge persistence.", projectSlugs: [] },
 
   // Tools
   { id: "git-ci", name: "Git & GitHub Actions", group: "Tools", tier: "core", usage: "Clean branch workflows, scheduled automations, and automated deployments.", projectSlugs: ["zura-crm", "btc-transaction-generator", "twitterplus"] },
-  { id: "docker", name: "Docker", group: "Tools", tier: "production", usage: "Reproducible containers for APIs, n8n runners, and background workers.", projectSlugs: ["ai-lead-ops-agent", "otc-desk-alert-agent"] },
-  { id: "cloud", name: "Vercel · Render · AWS · GH Pages", group: "Tools", tier: "core", usage: "Static edge delivery paired with managed backend and cloud compute.", projectSlugs: ["zura-crm", "btc-transaction-generator", "twitterplus"] },
+  { id: "docker", name: "Docker", group: "Tools", tier: "production", usage: "Reproducible containers for APIs, self-hosted n8n runners, and background workers.", projectSlugs: ["intellihr"] },
+  { id: "cloud", name: "Vercel · Netlify · Render · GH Pages", group: "Tools", tier: "core", usage: "Static & frontend edge delivery paired with managed backend and cloud compute.", projectSlugs: ["intellihr", "worknest", "bambifound", "betahouse", "zura-crm", "btc-transaction-generator", "twitterplus"] },
   { id: "api-qa", name: "Postman & Swagger / OpenAPI", group: "Tools", tier: "core", usage: "API contract testing, auth verification, and clear endpoint specs.", projectSlugs: ["zura-crm", "twitterplus"] },
 ];
 
