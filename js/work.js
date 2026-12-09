@@ -1,14 +1,17 @@
 /**
- * Selected Work: Institutional Order-Book Ledger + Live Hover Preview Plate
- * + Full-Screen Hash-Linked Case Study Overlay (#zura-crm, etc.)
+ * Selected Work: Institutional Order-Book Ledger + Category Filters + Top-6 Expandable Control
+ * + Live Hover Preview Plate (real WebP screenshots + architectural plates)
+ * + Full-Screen Hash-Linked Case Study Overlay (#intellihr, #worknest, #bambifound, #betahouse, etc.)
  * Uses History API hash routing, View Transitions API (with CSS fallback),
  * Escape close, and full accessible Tab focus trapping.
  */
 
-import { PROJECTS } from "../data.js";
+import { PROJECT_FILTERS, PROJECTS } from "../data.js";
 import { getMarketState, subscribeMarket } from "./market.js";
 import { renderVisualPlate } from "./plates.js";
 import { escapeHtml, handleFocusTrap, prefersReducedMotion } from "./utils.js";
+
+const INITIAL_VISIBLE_COUNT = 6;
 
 let openCaseStudyFn = null;
 
@@ -16,8 +19,66 @@ export function openCaseStudyBySlug(slug) {
   openCaseStudyFn?.(slug);
 }
 
+function isFillPlaceholder(value) {
+  return typeof value === "string" && value.includes("[FILL");
+}
+
+function renderValueOrFill(value, fallbackLabel = "Details coming soon") {
+  if (!isFillPlaceholder(value)) {
+    return escapeHtml(value);
+  }
+  return `<span class="fill-note" title="Placeholder awaiting project details">${escapeHtml(fallbackLabel)}</span>`;
+}
+
+function renderProjectVisual(project, marketState) {
+  if (project.thumbnail) {
+    return `
+      <figure class="project-thumb-wrap">
+        <img
+          src="${escapeHtml(project.thumbnail)}"
+          alt="${escapeHtml(project.thumbnailAlt || `${project.title} preview`)}"
+          width="${project.thumbnailWidth || 1280}"
+          height="${project.thumbnailHeight || 800}"
+          loading="lazy"
+          decoding="async"
+          class="project-thumb-img"
+        >
+      </figure>
+    `;
+  }
+  return renderVisualPlate(project.visualVariant, marketState);
+}
+
+function renderBadges(project) {
+  const badges = [];
+  if (project.featured) {
+    badges.push(`<span class="badge badge-featured">★ FEATURED</span>`);
+  }
+  if (project.isTeamProject) {
+    badges.push(`<span class="badge badge-team">TEAM PROJECT</span>`);
+  }
+  if (!project.featured && !project.isTeamProject) {
+    badges.push(
+      `<span class="badge badge-live"><span class="status-dot" aria-hidden="true"></span>${escapeHtml(project.status)}</span>`
+    );
+  }
+  return badges.join("");
+}
+
+function renderStackChips(stack) {
+  return stack
+    .map((tech) =>
+      isFillPlaceholder(tech)
+        ? `<span class="chip is-fill">Stack details coming soon</span>`
+        : `<span class="chip">${escapeHtml(tech)}</span>`
+    )
+    .join("");
+}
+
 export function initWork() {
+  const filterBar = document.getElementById("workCategoryFilters");
   const ledgerBody = document.getElementById("workLedgerBody");
+  const expandBar = document.getElementById("workExpandBar");
   const previewCard = document.getElementById("workPreviewCard");
   const overlay = document.getElementById("caseOverlay");
   const overlayContent = document.getElementById("caseOverlayContent");
@@ -27,12 +88,22 @@ export function initWork() {
 
   if (!ledgerBody || !overlay || !overlayContent) return;
 
+  let selectedFilter = "ALL";
+  let showAll = false;
   let activeSlug = PROJECTS[0].slug;
   let openSlug = null;
   let previousFocusEl = null;
 
   function findProject(slug) {
     return PROJECTS.find((p) => p.slug === slug);
+  }
+
+  function getFilteredProjects() {
+    if (selectedFilter === "ALL") return PROJECTS;
+    return PROJECTS.filter(
+      (p) =>
+        Array.isArray(p.categoryTags) && p.categoryTags.includes(selectedFilter)
+    );
   }
 
   function runWithTransition(callback) {
@@ -46,17 +117,45 @@ export function initWork() {
     }
   }
 
+  function renderFilterBar() {
+    if (!filterBar) return;
+    filterBar.innerHTML = PROJECT_FILTERS.map((cat) => {
+      const count =
+        cat === "ALL"
+          ? PROJECTS.length
+          : PROJECTS.filter((p) => p.categoryTags?.includes(cat)).length;
+      const label = cat === "ALL" ? `All (${count})` : `${cat} (${count})`;
+      return `
+        <button
+          type="button"
+          class="filter-btn ${selectedFilter === cat ? "is-active" : ""}"
+          data-work-filter="${escapeHtml(cat)}"
+          aria-pressed="${selectedFilter === cat}"
+        >
+          ${escapeHtml(label)}
+        </button>
+      `;
+    }).join("");
+  }
+
   function renderPreview(project) {
-    if (!previewCard) return;
+    if (!previewCard || !project) return;
+    const roleMarkup = isFillPlaceholder(project.role)
+      ? `<span class="fill-note">Role details coming soon</span>`
+      : escapeHtml(project.role);
+
     previewCard.innerHTML = `
       <div class="preview-meta-row">
-        <span>PREVIEW PLATE // ${escapeHtml(project.index)}</span>
+        <span>PREVIEW // ${escapeHtml(project.index)}${project.featured ? " · FEATURED" : ""}</span>
         <span>${escapeHtml(project.year)}</span>
       </div>
-      ${renderVisualPlate(project.visualVariant, getMarketState())}
+      ${renderProjectVisual(project, getMarketState())}
       <div style="margin-top:1rem">
-        <p class="mono" style="font-size:0.66rem;letter-spacing:0.13em;text-transform:uppercase;color:var(--accent)">
-          ${escapeHtml(project.role)}
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem;margin-bottom:0.45rem">
+          ${renderBadges(project)}
+        </div>
+        <p class="mono" style="font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent)">
+          ${roleMarkup}
         </p>
         <h3 class="preview-title">${escapeHtml(project.title)}</h3>
         <p class="preview-summary">${escapeHtml(project.summary)}</p>
@@ -76,59 +175,120 @@ export function initWork() {
 
   function renderLedger() {
     const market = getMarketState();
-    ledgerBody.innerHTML = PROJECTS.map((project) => {
-      const isSelected = project.slug === activeSlug;
-      const badgeClass = project.isPlaceholder ? "badge-slot" : "badge-live";
-      const dotClass = project.isPlaceholder ? "status-dot is-amber" : "status-dot";
-      const badgeLabel = project.isPlaceholder ? "SLOT READY" : "LIVE";
+    const filtered = getFilteredProjects();
+    const shouldClamp =
+      selectedFilter === "ALL" && !showAll && filtered.length > INITIAL_VISIBLE_COUNT;
+    const visible = shouldClamp
+      ? filtered.slice(0, INITIAL_VISIBLE_COUNT)
+      : filtered;
 
-      return `
-        <article class="ledger-row ${isSelected ? "is-active" : ""}" data-project-row="${escapeHtml(project.slug)}">
-          <button
-            type="button"
-            class="ledger-trigger"
-            data-open-case="${escapeHtml(project.slug)}"
-            data-cursor="inspect"
-          >
-            <div class="ledger-row-grid">
-              <span class="mono" style="font-size:0.75rem;color:var(--ink-muted)">${escapeHtml(project.index)}</span>
-              <div>
-                <h3 class="ledger-project-title">${escapeHtml(project.title)}</h3>
-                <p class="ledger-project-tag">${escapeHtml(project.tagline)}</p>
+    if (!visible.some((p) => p.slug === activeSlug) && visible.length > 0) {
+      activeSlug = visible[0].slug;
+    }
+
+    ledgerBody.innerHTML = visible
+      .map((project) => {
+        const isSelected = project.slug === activeSlug;
+        const rowClasses = [
+          "ledger-row",
+          isSelected ? "is-active" : "",
+          project.featured ? "is-featured" : "",
+        ]
+          .filter(Boolean)
+          .join(" ");
+
+        return `
+          <article class="${rowClasses}" data-project-row="${escapeHtml(project.slug)}">
+            <button
+              type="button"
+              class="ledger-trigger"
+              data-open-case="${escapeHtml(project.slug)}"
+              data-cursor="inspect"
+            >
+              <div class="ledger-row-grid">
+                <span class="mono" style="font-size:0.75rem;color:var(--ink-muted)">${escapeHtml(project.index)}</span>
+                <div>
+                  <h3 class="ledger-project-title">${escapeHtml(project.title)}</h3>
+                  <p class="ledger-project-tag">${escapeHtml(project.tagline)}</p>
+                  ${
+                    project.isTeamProject
+                      ? `<p class="mono ledger-role-line">${escapeHtml(project.role)}</p>`
+                      : ""
+                  }
+                </div>
+                <span class="mono" style="font-size:0.74rem;color:var(--ink-secondary)">${escapeHtml(project.domain)}</span>
+                <div class="ledger-badges">
+                  ${renderBadges(project)}
+                </div>
+                <span class="mono" aria-hidden="true" style="text-align:right;color:var(--ink-muted)">↗</span>
               </div>
-              <span class="mono" style="font-size:0.74rem;color:var(--ink-secondary)">${escapeHtml(project.domain)}</span>
-              <div>
-                <span class="badge ${badgeClass}">
-                  <span class="${dotClass}" aria-hidden="true"></span>${badgeLabel}
-                </span>
+              <div class="ledger-stack-row">
+                ${renderStackChips(project.primaryStack)}
               </div>
-              <span class="mono" aria-hidden="true" style="text-align:right;color:var(--ink-muted)">↗</span>
+            </button>
+
+            <div class="ledger-mobile-plate">
+              ${renderProjectVisual(project, market)}
+              <div class="ledger-mobile-actions">
+                <button type="button" class="btn btn-primary btn-sm" data-open-case="${escapeHtml(project.slug)}">
+                  Read Case Study →
+                </button>
+                ${
+                  project.liveUrl
+                    ? `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Live Demo ↗</a>`
+                    : ""
+                }
+              </div>
             </div>
-            <div class="ledger-stack-row">
-              ${project.primaryStack
-                .map((tech) => `<span class="chip">${escapeHtml(tech)}</span>`)
-                .join("")}
-            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    if (expandBar) {
+      if (selectedFilter === "ALL" && filtered.length > INITIAL_VISIBLE_COUNT) {
+        expandBar.hidden = false;
+        expandBar.innerHTML = `
+          <button type="button" id="workToggleAllBtn" class="btn btn-secondary btn-sm">
+            ${
+              showAll
+                ? `Show top ${INITIAL_VISIBLE_COUNT} projects ↑`
+                : `View all ${filtered.length} projects ↓`
+            }
           </button>
+        `;
+      } else {
+        expandBar.hidden = true;
+        expandBar.innerHTML = "";
+      }
+    }
 
-          <div class="ledger-mobile-plate">
-            ${renderVisualPlate(project.visualVariant, market)}
-            <div class="ledger-mobile-actions">
-              <button type="button" class="btn btn-primary btn-sm" data-open-case="${escapeHtml(project.slug)}">
-                Read Case Study →
-              </button>
-              ${
-                project.liveUrl
-                  ? `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Live Demo ↗</a>`
-                  : ""
-              }
-            </div>
-          </div>
-        </article>
-      `;
-    }).join("");
+    renderPreview(findProject(activeSlug) || visible[0] || PROJECTS[0]);
+  }
 
-    renderPreview(findProject(activeSlug) || PROJECTS[0]);
+  function renderCaseListItems(items, numbered = false) {
+    return items
+      .map((item, i) => {
+        const bullet = numbered ? `0${i + 1}.` : "✓";
+        if (isFillPlaceholder(item)) {
+          // Preserve honest visible prefix (e.g. "Backend ownership:") if present before [FILL]
+          const colonIdx = item.indexOf("[FILL");
+          const prefix = colonIdx > 0 ? item.slice(0, colonIdx).trim() : "";
+          return `
+            <li>
+              <span class="case-chapter-bullet" aria-hidden="true">${bullet}</span>
+              <span>${prefix ? `<strong style="color:var(--ink-primary)">${escapeHtml(prefix)}</strong> ` : ""}<span class="fill-note">Details coming soon</span></span>
+            </li>
+          `;
+        }
+        return `
+          <li>
+            <span class="case-chapter-bullet" aria-hidden="true">${bullet}</span>
+            <span>${escapeHtml(item)}</span>
+          </li>
+        `;
+      })
+      .join("");
   }
 
   function renderOverlayContent(project) {
@@ -138,17 +298,39 @@ export function initWork() {
 
     if (overlayIndex) overlayIndex.textContent = `CASE // ${project.index}`;
     if (overlayBadge) {
-      overlayBadge.className = `badge ${project.isPlaceholder ? "badge-slot" : "badge-live"}`;
-      overlayBadge.innerHTML = `<span class="${project.isPlaceholder ? "status-dot is-amber" : "status-dot"}" aria-hidden="true"></span>${
-        project.isPlaceholder ? "OPEN AI SLOT" : "LIVE PRODUCTION"
-      }`;
+      if (project.featured) {
+        overlayBadge.className = "badge badge-featured";
+        overlayBadge.textContent = "★ FEATURED · LIVE";
+      } else if (project.isTeamProject) {
+        overlayBadge.className = "badge badge-team";
+        overlayBadge.textContent = "TEAM PROJECT · LIVE";
+      } else {
+        overlayBadge.className = "badge badge-live";
+        overlayBadge.innerHTML = `<span class="status-dot" aria-hidden="true"></span>LIVE PRODUCTION`;
+      }
     }
+
+    const roleHeader = isFillPlaceholder(project.role)
+      ? `<span class="fill-note">Role details coming soon</span>`
+      : escapeHtml(project.role);
 
     overlayContent.innerHTML = `
       <header>
-        <p class="mono" style="font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent)">
-          ${escapeHtml(project.domain)} · ${escapeHtml(project.year)} · ${escapeHtml(project.role)}
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;margin-bottom:0.65rem">
+          ${project.featured ? `<span class="badge badge-featured">★ FEATURED AI AUTOMATION</span>` : ""}
+          ${project.isTeamProject ? `<span class="badge badge-team">TEAM PROJECT</span>` : ""}
+          ${(project.categoryTags || [])
+            .map((tag) => `<span class="chip">${escapeHtml(tag)}</span>`)
+            .join("")}
+        </div>
+        <p class="mono" style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent)">
+          ${escapeHtml(project.domain)} · ${escapeHtml(project.year)} · ${roleHeader}
         </p>
+        ${
+          project.isTeamProject
+            ? `<p class="mono" style="margin-top:0.45rem;font-size:0.74rem;color:var(--ink-secondary)">${escapeHtml(project.teamContext)} · Team size: ${renderValueOrFill(project.teamSize, "Details coming soon")}</p>`
+            : ""
+        }
         <h2 id="caseOverlayTitle" class="case-title">${escapeHtml(project.title)}</h2>
         <p class="case-summary">${escapeHtml(project.summary)}</p>
 
@@ -156,7 +338,7 @@ export function initWork() {
           ${
             project.liveUrl
               ? `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open Live Application ↗</a>`
-              : `<span class="badge badge-slot" style="padding:0.65rem 0.9rem">Edit data.js to attach your live demo URL</span>`
+              : ""
           }
           ${
             project.repoUrl
@@ -168,14 +350,14 @@ export function initWork() {
       </header>
 
       <div class="case-plate-wrap">
-        ${renderVisualPlate(project.visualVariant, getMarketState())}
+        ${renderProjectVisual(project, getMarketState())}
         <div class="case-highlights">
           ${project.caseStudy.highlights
             .map(
               (item) => `
             <div class="case-highlight-cell">
               <div class="mono" style="font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-muted)">${escapeHtml(item.label)}</div>
-              <div class="mono" style="margin-top:0.25rem;font-size:0.78rem;font-weight:700;color:var(--ink-primary)">${escapeHtml(item.value)}</div>
+              <div class="mono" style="margin-top:0.25rem;font-size:0.78rem;font-weight:700;color:var(--ink-primary)">${renderValueOrFill(item.value, "Details coming soon")}</div>
             </div>`
             )
             .join("")}
@@ -191,41 +373,23 @@ export function initWork() {
         <section class="case-chapter">
           <p class="section-code">02 // WHAT I BUILT</p>
           <ul class="case-chapter-list">
-            ${project.caseStudy.whatIBuilt
-              .map(
-                (pt) => `
-              <li>
-                <span class="case-chapter-bullet" aria-hidden="true">✓</span>
-                <span>${escapeHtml(pt)}</span>
-              </li>`
-              )
-              .join("")}
+            ${renderCaseListItems(project.caseStudy.whatIBuilt, false)}
           </ul>
         </section>
 
         <section class="case-chapter">
-          <p class="section-code">03 // STACK & ARCHITECTURE</p>
+          <p class="section-code">03 // STACK &amp; ARCHITECTURE</p>
           <div style="margin-top:0.85rem;display:flex;flex-wrap:wrap;gap:0.45rem">
-            ${project.fullStack
-              .map((tech) => `<span class="chip">${escapeHtml(tech)}</span>`)
-              .join("")}
+            ${renderStackChips(project.fullStack)}
           </div>
           <ul class="case-chapter-list" style="margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--border-hairline)">
-            ${project.caseStudy.architectureNotes
-              .map(
-                (note, i) => `
-              <li>
-                <span class="case-chapter-bullet">0${i + 1}.</span>
-                <span>${escapeHtml(note)}</span>
-              </li>`
-              )
-              .join("")}
+            ${renderCaseListItems(project.caseStudy.architectureNotes, true)}
           </ul>
         </section>
 
         <section class="case-chapter is-outcome">
           <p class="section-code">04 // OUTCOME</p>
-          <p style="margin-top:0.75rem;color:var(--ink-primary);font-size:1.05rem">${escapeHtml(project.caseStudy.outcome)}</p>
+          <p style="margin-top:0.75rem;color:var(--ink-primary);font-size:1.05rem">${renderValueOrFill(project.caseStudy.outcome, "Outcome details coming soon")}</p>
         </section>
       </div>
 
@@ -301,7 +465,24 @@ export function initWork() {
     renderPreview(project);
   }
 
+  renderFilterBar();
   renderLedger();
+
+  // Category filter bar handler
+  filterBar?.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-work-filter]");
+    if (!btn) return;
+    selectedFilter = btn.dataset.workFilter;
+    renderFilterBar();
+    renderLedger();
+  });
+
+  // Expand / collapse all projects
+  expandBar?.addEventListener("click", (event) => {
+    if (!event.target.closest("#workToggleAllBtn")) return;
+    showAll = !showAll;
+    renderLedger();
+  });
 
   // Hover & focus updates live right-hand Preview Plate
   ledgerBody.addEventListener("mouseover", (event) => {
@@ -363,10 +544,8 @@ export function initWork() {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     }).format(state.price * 0.425)} USDT (live spot)`;
-    document
-      .querySelectorAll("[data-live-btc-notional]")
-      .forEach((el) => {
-        el.textContent = text;
-      });
+    document.querySelectorAll("[data-live-btc-notional]").forEach((el) => {
+      el.textContent = text;
+    });
   });
 }

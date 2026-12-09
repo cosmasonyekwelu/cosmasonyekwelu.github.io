@@ -144,6 +144,19 @@
   color: var(--ink-secondary);
 }
 
+.badge-featured {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.badge-team {
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  color: var(--amber);
+}
+
 .chip {
   display: inline-flex;
   align-items: center;
@@ -155,6 +168,45 @@
   font-family: var(--font-mono);
   font-size: 0.68rem;
   color: var(--ink-secondary);
+}
+
+.chip.is-fill {
+  border-style: dashed;
+  color: var(--ink-muted);
+}
+
+.fill-note {
+  display: inline-block;
+  padding: 0.12rem 0.45rem;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-canvas);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.project-thumb-wrap {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+  aspect-ratio: 16 / 10;
+}
+
+.project-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 320ms var(--ease-desk);
+}
+
+.project-thumb-wrap:hover .project-thumb-img {
+  transform: scale(1.015);
 }
 
 /* Section Header */

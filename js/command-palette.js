@@ -106,8 +106,12 @@ export function initCommandPalette() {
     const caseStudies = PROJECTS.map((p) => ({
       group: "Case Studies",
       label: `${p.index} // ${p.title}`,
-      hint: p.isPlaceholder ? "SLOT READY" : `#${p.slug}`,
-      keywords: `${p.title} ${p.domain} ${p.primaryStack.join(" ")}`,
+      hint: p.featured
+        ? `FEATURED · #${p.slug}`
+        : p.isTeamProject
+          ? `TEAM · #${p.slug}`
+          : `#${p.slug}`,
+      keywords: `${p.title} ${p.domain} ${(p.categoryTags || []).join(" ")} ${p.primaryStack.join(" ")}`,
       run: () => {
         close();
         openCaseStudyBySlug(p.slug);

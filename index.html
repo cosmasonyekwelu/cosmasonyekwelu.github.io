@@ -55,43 +55,129 @@
     })();
   </script>
 
-  <!-- JSON-LD Person Structured Data -->
+  <!-- JSON-LD Person & Portfolio Projects Structured Data -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Cosmas Onyekwelu",
-      "url": "https://cosmasonyekwelu.com/",
-      "email": "mailto:onyecosmas@gmail.com",
-      "image": "https://cosmasonyekwelu.com/assets/images/cosmas-portrait.webp",
-      "jobTitle": "Full-Stack Developer, AI Automation Specialist & OTC Crypto Trader",
-      "description": "Lagos-based backend-leaning full-stack developer, AI Automation Specialist, and active OTC crypto trader building CRMs, AI agents, and trading systems.",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Lagos",
-        "addressCountry": "NG"
-      },
-      "knowsAbout": [
-        "Full-Stack Web Development",
-        "Backend Architecture",
-        "AI Automation",
-        "AI Agents",
-        "n8n Workflow Automation",
-        "OTC Cryptocurrency Trading",
-        "Node.js",
-        "Python",
-        "FastAPI",
-        "Trading Systems"
-      ],
-      "sameAs": [
-        "https://github.com/cosmasonyekwelu",
-        "https://www.linkedin.com/in/cosmasonyekwelu",
-        "https://x.com/CosmasOnyekwelu",
-        "https://cosmasonyekwelu.substack.com",
-        "https://medium.com/@cosmasonyekwelu",
-        "https://www.instagram.com/cosmasonyekwelu",
-        "https://www.tiktok.com/@cosmasonyekwelu",
-        "https://www.facebook.com/cosmasonyekwelu"
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://cosmasonyekwelu.com/#person",
+          "name": "Cosmas Onyekwelu",
+          "url": "https://cosmasonyekwelu.com/",
+          "email": "mailto:onyecosmas@gmail.com",
+          "image": "https://cosmasonyekwelu.com/assets/images/cosmas-portrait.webp",
+          "jobTitle": "Full-Stack Developer, AI Automation Specialist & OTC Crypto Trader",
+          "description": "Lagos-based backend-leaning full-stack developer, AI Automation Specialist, and active OTC crypto trader building CRMs, AI agents, and trading systems.",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Lagos",
+            "addressCountry": "NG"
+          },
+          "knowsAbout": [
+            "Full-Stack Web Development",
+            "Backend Architecture",
+            "AI Automation",
+            "AI Agents",
+            "OpenAI RAG",
+            "n8n Workflow Automation",
+            "OTC Cryptocurrency Trading",
+            "Node.js",
+            "Python",
+            "FastAPI",
+            "Trading Systems"
+          ],
+          "sameAs": [
+            "https://github.com/cosmasonyekwelu",
+            "https://www.linkedin.com/in/cosmasonyekwelu",
+            "https://x.com/CosmasOnyekwelu",
+            "https://cosmasonyekwelu.substack.com",
+            "https://medium.com/@cosmasonyekwelu",
+            "https://www.instagram.com/cosmasonyekwelu",
+            "https://www.tiktok.com/@cosmasonyekwelu",
+            "https://www.facebook.com/cosmasonyekwelu"
+          ]
+        },
+        {
+          "@type": "ItemList",
+          "name": "Selected Software & AI Automation Projects",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "IntelliHR",
+                "url": "https://intellihr-z83j.vercel.app/",
+                "applicationCategory": "BusinessApplication",
+                "description": "AI-powered HR, employee management, attendance logging, and monthly payroll automation driven by an OpenAI RAG AI agent and self-hosted n8n."
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "WorkNest",
+                "url": "https://worknest-silk.vercel.app/",
+                "applicationCategory": "BusinessApplication",
+                "description": "Workspace and task management platform built as a team internship project at Tech Studio Academy (Backend Lead + frontend contributions)."
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "BambiFound",
+                "url": "https://bambifound.netlify.app/",
+                "applicationCategory": "BusinessApplication",
+                "description": "AI-powered co-founder and talent matching ecosystem for tech startups."
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@type": "WebApplication",
+                "name": "BETAHOUSE",
+                "url": "https://betahouse-peach.vercel.app/",
+                "description": "Real estate property browsing and search platform for residential sales and rentals."
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "Zura CRM",
+                "url": "https://zuracrmfront-phz7.vercel.app/",
+                "applicationCategory": "BusinessApplication",
+                "description": "MERN customer relationship manager for SMEs with JWT auth, role-based access control, and pipeline stages."
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "item": {
+                "@type": "WebApplication",
+                "name": "BTC Transaction Screenshot Generator",
+                "url": "https://bitcoin-transaction-screenshot-gene.vercel.app/",
+                "description": "React and Vite on-chain Bitcoin lookup tool computing historical USD values and exporting device-framed screenshots."
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 7,
+              "item": {
+                "@type": "WebApplication",
+                "name": "TwitterPlus",
+                "url": "https://twitterplusfront.vercel.app/",
+                "description": "Full-stack MERN social platform with real-time Socket.IO direct messaging and notifications."
+              }
+            }
+          ]
+        }
       ]
     }
   </script>
@@ -279,8 +365,8 @@
                   <span><span class="quick-cmd-prompt">&gt;</span>run ai-workflow-simulator</span>
                   <span style="color:var(--accent)" aria-hidden="true">▸</span>
                 </a>
-                <button type="button" class="quick-cmd-item" data-open-case="zura-crm" data-cursor="inspect">
-                  <span><span class="quick-cmd-prompt">&gt;</span>inspect case-study/zura-crm</span>
+                <button type="button" class="quick-cmd-item" data-open-case="intellihr" data-cursor="inspect">
+                  <span><span class="quick-cmd-prompt">&gt;</span>inspect case-study/intellihr</span>
                   <span style="color:var(--accent)" aria-hidden="true">↗</span>
                 </button>
                 <button type="button" class="quick-cmd-item" data-copy-email>
@@ -304,7 +390,7 @@
           </div>
           <div class="proof-cell">
             <div class="proof-label">SHIPPED</div>
-            <div class="proof-value">3 Live Systems · 2 AI Slots Open</div>
+            <div class="proof-value">7 Live Systems · AI Agents &amp; SaaS</div>
           </div>
           <div class="proof-cell">
             <div class="proof-label">NEXT SPRINT</div>
@@ -393,18 +479,20 @@
         <div class="section-header reveal">
           <div class="section-header-copy">
             <p class="section-code">02 // SELECTED WORK · ORDER-BOOK LEDGER</p>
-            <h2 class="section-title">Shipped systems &amp; open AI slots.</h2>
+            <h2 class="section-title">Shipped systems &amp; live builds.</h2>
             <p class="section-desc">
               Every project opens as a hash-linkable case study (Problem → What I Built →
-              Stack → Outcome). Hover any row on desktop to switch the live preview plate.
+              Stack → Outcome). Filter by category or hover any row on desktop to inspect its live preview.
             </p>
           </div>
           <div class="mono" style="display:flex;align-items:center;gap:0.75rem;font-size:0.74rem;color:var(--ink-secondary)">
-            <span style="display:inline-flex;align-items:center;gap:0.4rem"><span class="status-dot"></span>3 LIVE</span>
+            <span style="display:inline-flex;align-items:center;gap:0.4rem"><span class="status-dot"></span>7 LIVE</span>
             <span style="color:var(--border-strong)">/</span>
-            <span style="display:inline-flex;align-items:center;gap:0.4rem"><span class="status-dot is-amber"></span>2 AI SLOTS</span>
+            <span style="display:inline-flex;align-items:center;gap:0.4rem"><span class="status-dot is-amber"></span>1 TEAM BUILD</span>
           </div>
         </div>
+
+        <div id="workCategoryFilters" class="work-filter-bar filter-row" role="group" aria-label="Filter projects by category"></div>
 
         <div class="work-layout">
           <div class="ledger-table">
@@ -416,6 +504,7 @@
               <span style="text-align:right">OPEN</span>
             </div>
             <div id="workLedgerBody"></div>
+            <div id="workExpandBar" class="ledger-expand-bar" hidden></div>
           </div>
 
           <aside id="workPreviewCard" class="work-preview-sticky" aria-label="Selected project preview"></aside>
@@ -704,7 +793,7 @@
             <div class="form-grid-2">
               <div class="field-group">
                 <label for="contactName" class="field-label">NAME <span style="color:var(--accent)">*</span></label>
-                <input id="contactName" name="name" type="text" class="field-input" autocomplete="name" placeholder="Ada Okafor" required>
+                <input id="contactName" name="name" type="text" class="field-input" autocomplete="name" placeholder="Ada Peter-Edochie" required>
                 <span id="errName" class="field-error" role="alert"></span>
               </div>
 
