@@ -1,7 +1,7 @@
 {
   "source": "live-rss",
   "feedUrl": "https://cosmasonyekwelu.substack.com/feed",
-  "updatedAt": "2026-12-08T12:52:31.032302+00:00",
+  "updatedAt": "2026-12-09T03:34:25.508Z",
   "posts": [
     {
       "id": "substack-1",
@@ -26,6 +26,14 @@
       "date": "Nov 12, 2026",
       "tag": "Agentic AI",
       "url": "https://cosmasonyekwelu.substack.com/p/the-deployment-advantage-why-forward"
+    },
+    {
+      "id": "substack-4",
+      "title": "Binance Lost $6.34 Billion. It Had the Security. So What Went Wrong?",
+      "excerpt": "Binance’s private keys never leaked. Their cryptography held. The breach happened through people, devices, and AI tools. Here’s how to build an organisation that survives t…",
+      "date": "Nov 4, 2026",
+      "tag": "Agentic AI",
+      "url": "https://cosmasonyekwelu.substack.com/p/binance-lost-634-billion-it-had-the"
     }
   ]
 }
