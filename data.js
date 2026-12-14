@@ -415,7 +415,7 @@ export const PROJECTS = [
     repoUrl: "",
     thumbnail: "./assets/projects/bambifound.webp",
     thumbnailAlt:
-      "BambiFound — AI-powered co-founder and talent matching ecosystem hero with sample builder synergy card",
+      "BambiFound — revamped AI co-founder and talent matching landing page showing a founder and backend engineer example match card",
     thumbnailWidth: 1280,
     thumbnailHeight: 800,
     visualVariant: "ai-agent",
