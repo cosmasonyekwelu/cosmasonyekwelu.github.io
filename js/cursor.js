@@ -96,4 +96,9 @@ export function initCursor() {
     dot.classList.remove("is-visible");
     ring.classList.remove("is-visible");
   });
+
+  // Reset context pill immediately on click (e.g. when opening case study overlay)
+  document.addEventListener("click", () => {
+    setMode("default");
+  });
 }

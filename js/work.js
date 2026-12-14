@@ -322,7 +322,7 @@ export function initWork() {
     overlayContent.innerHTML = `
       <header>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;margin-bottom:0.65rem">
-          ${project.featured ? `<span class="badge badge-featured">★ FEATURED AI AUTOMATION</span>` : ""}
+          ${project.featured ? `<span class="badge badge-featured">★ FEATURED PROJECT</span>` : ""}
           ${project.isTeamProject ? `<span class="badge badge-team">TEAM PROJECT</span>` : ""}
           ${(project.categoryTags || [])
             .filter((tag) => !(project.isTeamProject && tag === "Team Project"))
