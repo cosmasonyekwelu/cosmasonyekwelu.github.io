@@ -553,12 +553,13 @@
   background: var(--bg-canvas);
   opacity: 0;
   visibility: hidden;
-  transition: opacity var(--dur-med) var(--ease-desk), visibility var(--dur-med) ease;
+  transition: opacity var(--dur-med) var(--ease-desk), visibility 0s linear var(--dur-med);
 }
 
 .case-overlay.is-open {
   opacity: 1;
   visibility: visible;
+  transition: opacity var(--dur-med) var(--ease-desk), visibility 0s linear 0s;
 }
 
 .case-overlay-bar {

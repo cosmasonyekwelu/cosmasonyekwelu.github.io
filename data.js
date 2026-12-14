@@ -46,7 +46,7 @@ export const SITE = {
   proofBar: [
     { label: "BASE", value: "Lagos, NG (UTC+1)" },
     { label: "EDGE", value: "Backend × Agents × OTC" },
-    { label: "SHIPPED", value: "7 Live Systems · AI Agents & SaaS" },
+    { label: "SHIPPED", value: "8 Live Systems · AI, OTC & SaaS" },
     { label: "NEXT SPRINT", value: "30 AI Products · Jan 1, 2027" },
   ],
   tickerItems: [
@@ -392,13 +392,63 @@ export const PROJECT_FILTERS = [
  */
 export const PROJECTS = [
   {
-    slug: "intellihr",
+    slug: "bambifound",
     index: "01",
+    title: "BambiFound",
+    shortTitle: "BambiFound",
+    domain: "AI · Startup Marketplace",
+    categoryTags: ["AI", "AI Automation", "Startup Tools", "Marketplace"],
+    featured: true,
+    isTeamProject: false,
+    status: "LIVE",
+    year: "2026",
+    // [FILL] Replace with your exact role on BambiFound
+    role: "[FILL: role]",
+    tagline:
+      "An AI-powered co-founder and talent matching ecosystem for tech startups.",
+    summary:
+      "AI-powered co-founder and talent matching ecosystem helping early-stage tech founders connect with builders and startup opportunities.",
+    // [FILL] Replace with your actual BambiFound stack
+    primaryStack: ["AI Matching", "[FILL: stack]"],
+    fullStack: ["[FILL: stack]"],
+    liveUrl: "https://bambifound.netlify.app/",
+    repoUrl: "",
+    thumbnail: "./assets/projects/bambifound.webp",
+    thumbnailAlt:
+      "BambiFound — revamped AI co-founder and talent matching landing page showing a founder and backend engineer example match card",
+    thumbnailWidth: 1280,
+    thumbnailHeight: 800,
+    visualVariant: "ai-agent",
+    caseStudy: {
+      problem:
+        "Tech founders struggle to find the right co-founders and domain talent whose skills, goals, and commitment align with an early-stage build.",
+      whatIBuilt: [
+        "Built an AI-powered co-founder and talent matching ecosystem connecting founders, early-stage startups, and technical/domain builders.",
+        // [FILL] Describe your matching approach, profiles, and onboarding flow
+        "[FILL: matching approach, profiles, onboarding]",
+      ],
+      architectureNotes: [
+        // [FILL] Document your matching logic, API backend, and data layer
+        "[FILL: AI matching architecture, backend services, and database design]",
+      ],
+      // [FILL] Replace with verified outcome
+      outcome: "[FILL: outcome]",
+      highlights: [
+        { label: "Positioning", value: "Featured · AI & Startup Ecosystem" },
+        { label: "My Role", value: "[FILL: role]" },
+        { label: "Stack", value: "[FILL: stack]" },
+        { label: "Hosting", value: "Live on Netlify" },
+      ],
+    },
+  },
+  {
+    slug: "intellihr",
+    index: "02",
     title: "IntelliHR",
     shortTitle: "IntelliHR",
     domain: "AI Automation · HR Tech",
     categoryTags: ["AI Automation", "HR Tech"],
-    featured: true,
+    featured: false,
     isTeamProject: false,
     status: "LIVE",
     year: "2026",
@@ -443,7 +493,7 @@ export const PROJECTS = [
       // [FILL] Replace with your verified project outcome
       outcome: "[FILL: outcome — e.g. workflow time saved, accuracy, or adoption]",
       highlights: [
-        { label: "Positioning", value: "Featured · AI Automation" },
+        { label: "Category", value: "AI Automation · HR Tech" },
         { label: "AI Layer", value: "OpenAI API (RAG Agent)" },
         { label: "Orchestration", value: "n8n (Self-Hosted)" },
         { label: "My Role", value: "[FILL: e.g. solo build]" },
@@ -451,8 +501,61 @@ export const PROJECTS = [
     },
   },
   {
+    slug: "otcbook",
+    index: "03",
+    title: "OTCBook",
+    shortTitle: "OTCBook",
+    domain: "OTC Trading · FinTech",
+    categoryTags: ["Trading Systems", "AI Automation", "Full-Stack", "SaaS"],
+    featured: false,
+    isTeamProject: false,
+    status: "LIVE",
+    year: "2026",
+    // [FILL] Update with your exact role on OTCBook, e.g. "Solo Build · Founder & Full-Stack"
+    role: "[FILL: e.g. solo build]",
+    tagline:
+      "NGN-first OTC crypto trade journaling, FIFO cost basis & live P&L bookkeeping, invoicing, VAT-ready reports, and AI financial advisory.",
+    summary:
+      "Bookkeeping and analytics platform built for Nigerian OTC crypto desks—combining NGN-first trade journaling, FIFO cost basis and P&L tracking, branded PDF invoicing, VAT-ready summaries, multi-user workspaces, gamified OTC Points (OP), and an AI Financial Advisory engine.",
+    // [FILL] Replace with your verified frontend / backend / database / AI stack
+    primaryStack: ["OTC Bookkeeping", "AI Advisory", "[FILL: stack]"],
+    fullStack: ["[FILL: frontend/backend/database/AI stack]"],
+    liveUrl: "https://ot-cbook.vercel.app/",
+    repoUrl: "",
+    thumbnail: "./assets/projects/otcbook.webp",
+    thumbnailAlt:
+      "OTCBook — NGN-first OTC crypto bookkeeping and analytics platform landing page showing portfolio P&L, equity curve, and invoice preview",
+    thumbnailWidth: 1280,
+    thumbnailHeight: 800,
+    visualVariant: "btc",
+    caseStudy: {
+      problem:
+        "Nigerian OTC crypto desks manage high-frequency NGN/crypto trades, FIFO cost basis, counterparty invoicing, and VAT/tax records across scattered spreadsheets—making realised P&L and liquidity oversight slow and error-prone.",
+      whatIBuilt: [
+        "Built an NGN-first OTC crypto trade journaling and analytics platform covering Buy/Sell trade logging, FIFO cost basis calculation, live P&L tracking, and expense tracking.",
+        "Implemented branded PDF invoice generation from logged trades, VAT-ready summaries for Nigerian tax reporting, and multi-user workspaces (Admin, Member, Viewer roles).",
+        "Created a public interactive preview of the AI Financial Advisory Engine (OTC Trust Score, liquidity/risk alerts, and advisor prompts) alongside gamified OTC Points (OP), achievement badges, and leaderboards.",
+        // [FILL] Add verified authenticated workspace, price adapter, and AI backend details
+        "[FILL: authenticated backend workflows, live price adapter implementation, and AI advisory integration details]",
+      ],
+      architectureNotes: [
+        "Vite-bundled SPA hosted on Vercel with PWA manifest support and email-verified authentication routes (/login, /signup).",
+        // [FILL] Document your backend API framework, database schema, FIFO engine, and PDF/AI pipeline
+        "[FILL: backend API framework, database schema, FIFO engine, and PDF/AI pipeline details]",
+      ],
+      // [FILL] Replace with verified outcome
+      outcome: "[FILL: outcome — e.g. desk usage, trade volume tracked, or engineering milestone]",
+      highlights: [
+        { label: "Domain", value: "NGN-First OTC Desk Platform" },
+        { label: "Core Modules", value: "FIFO P&L · PDF Invoices · VAT" },
+        { label: "AI & Engagement", value: "AI Advisory · OTC Points (OP)" },
+        { label: "My Role", value: "[FILL: e.g. solo build]" },
+      ],
+    },
+  },
+  {
     slug: "worknest",
-    index: "02",
+    index: "04",
     title: "WorkNest",
     shortTitle: "WorkNest",
     domain: "Team Project · SaaS",
@@ -506,58 +609,8 @@ export const PROJECTS = [
     },
   },
   {
-    slug: "bambifound",
-    index: "03",
-    title: "BambiFound",
-    shortTitle: "BambiFound",
-    domain: "AI · Startup Marketplace",
-    categoryTags: ["AI", "AI Automation", "Startup Tools", "Marketplace"],
-    featured: false,
-    isTeamProject: false,
-    status: "LIVE",
-    year: "2026",
-    // [FILL] Replace with your exact role on BambiFound
-    role: "[FILL: role]",
-    tagline:
-      "An AI-powered co-founder and talent matching ecosystem for tech startups.",
-    summary:
-      "AI-powered co-founder and talent matching ecosystem helping early-stage tech founders connect with builders and startup opportunities.",
-    // [FILL] Replace with your actual BambiFound stack
-    primaryStack: ["AI Matching", "[FILL: stack]"],
-    fullStack: ["[FILL: stack]"],
-    liveUrl: "https://bambifound.netlify.app/",
-    repoUrl: "",
-    thumbnail: "./assets/projects/bambifound.webp",
-    thumbnailAlt:
-      "BambiFound — AI-powered co-founder and talent matching ecosystem hero with sample builder synergy card",
-    thumbnailWidth: 1280,
-    thumbnailHeight: 800,
-    visualVariant: "ai-agent",
-    caseStudy: {
-      problem:
-        "Tech founders struggle to find the right co-founders and domain talent whose skills, goals, and commitment align with an early-stage build.",
-      whatIBuilt: [
-        "Built an AI-powered co-founder and talent matching ecosystem connecting founders, early-stage startups, and technical/domain builders.",
-        // [FILL] Describe your matching approach, profiles, and onboarding flow
-        "[FILL: matching approach, profiles, onboarding]",
-      ],
-      architectureNotes: [
-        // [FILL] Document your matching logic, API backend, and data layer
-        "[FILL: AI matching architecture, backend services, and database design]",
-      ],
-      // [FILL] Replace with verified outcome
-      outcome: "[FILL: outcome]",
-      highlights: [
-        { label: "Category", value: "AI · Startup Tools · Marketplace" },
-        { label: "My Role", value: "[FILL: role]" },
-        { label: "Stack", value: "[FILL: stack]" },
-        { label: "Hosting", value: "Live on Netlify" },
-      ],
-    },
-  },
-  {
     slug: "betahouse",
-    index: "04",
+    index: "05",
     title: "BETAHOUSE",
     shortTitle: "BETAHOUSE",
     domain: "Real Estate · Marketplace",
@@ -610,7 +663,7 @@ export const PROJECTS = [
   },
   {
     slug: "zura-crm",
-    index: "05",
+    index: "06",
     title: "Zura CRM",
     shortTitle: "Zura CRM",
     domain: "SME Business Ops",
@@ -637,6 +690,11 @@ export const PROJECTS = [
     ],
     liveUrl: "https://zuracrmfront-phz7.vercel.app/",
     repoUrl: "",
+    thumbnail: "./assets/projects/zura-crm.webp",
+    thumbnailAlt:
+      "Zura CRM — full-stack SME customer relationship manager landing page with free trial onboarding form",
+    thumbnailWidth: 1280,
+    thumbnailHeight: 800,
     visualVariant: "crm",
     caseStudy: {
       problem:
@@ -664,7 +722,7 @@ export const PROJECTS = [
   },
   {
     slug: "btc-transaction-generator",
-    index: "06",
+    index: "07",
     title: "BTC Transaction Screenshot Generator",
     shortTitle: "BTC Tx Generator",
     domain: "On-Chain Utility",
@@ -691,6 +749,11 @@ export const PROJECTS = [
     ],
     liveUrl: "https://bitcoin-transaction-screenshot-gene.vercel.app/",
     repoUrl: "",
+    thumbnail: "./assets/projects/btc-transaction-generator.webp",
+    thumbnailAlt:
+      "BTC Transaction Screenshot Generator — dark-mode Bitcoin address lookup tool with live iPhone Sent BTC receipt preview",
+    thumbnailWidth: 1280,
+    thumbnailHeight: 800,
     visualVariant: "btc",
     caseStudy: {
       problem:
@@ -717,7 +780,7 @@ export const PROJECTS = [
   },
   {
     slug: "twitterplus",
-    index: "07",
+    index: "08",
     title: "TwitterPlus",
     shortTitle: "TwitterPlus",
     domain: "Real-Time Social Engine",
@@ -746,6 +809,11 @@ export const PROJECTS = [
     ],
     liveUrl: "https://twitterplusfront.vercel.app/",
     repoUrl: "",
+    thumbnail: "./assets/projects/twitterplus.webp",
+    thumbnailAlt:
+      "TwitterPlus — dark-mode social platform onboarding screen with sign-up and sign-in actions",
+    thumbnailWidth: 1280,
+    thumbnailHeight: 800,
     visualVariant: "social",
     caseStudy: {
       problem:
@@ -821,7 +889,7 @@ export const STACK_ITEMS = [
   { id: "react", name: "React", group: "Frontend", tier: "core", usage: "Component architecture for operational dashboards, tools, and real-time feeds.", projectSlugs: ["zura-crm", "btc-transaction-generator", "twitterplus"] },
   { id: "nextjs", name: "Next.js & TypeScript", group: "Frontend", tier: "core", usage: "Type-safe full-stack web apps and structured API/UI contracts.", projectSlugs: [] },
   { id: "tailwind", name: "Tailwind CSS", group: "Frontend", tier: "production", usage: "Rapid responsive UI composition for product interfaces.", projectSlugs: [] },
-  { id: "vite", name: "Vite", group: "Frontend", tier: "production", usage: "Fast client-side builds for focused single-purpose tools and SPAs.", projectSlugs: ["btc-transaction-generator", "twitterplus", "betahouse"] },
+  { id: "vite", name: "Vite", group: "Frontend", tier: "production", usage: "Fast client-side builds for focused single-purpose tools and SPAs.", projectSlugs: ["otcbook", "btc-transaction-generator", "twitterplus", "betahouse"] },
   { id: "state", name: "TanStack Query & Zustand", group: "Frontend", tier: "production", usage: "Server-cache synchronization and predictable lightweight client state.", projectSlugs: [] },
 
   // Databases
@@ -835,7 +903,7 @@ export const STACK_ITEMS = [
   // Tools
   { id: "git-ci", name: "Git & GitHub Actions", group: "Tools", tier: "core", usage: "Clean branch workflows, scheduled automations, and automated deployments.", projectSlugs: ["zura-crm", "btc-transaction-generator", "twitterplus"] },
   { id: "docker", name: "Docker", group: "Tools", tier: "production", usage: "Reproducible containers for APIs, self-hosted n8n runners, and background workers.", projectSlugs: ["intellihr"] },
-  { id: "cloud", name: "Vercel · Netlify · Render · GH Pages", group: "Tools", tier: "core", usage: "Static & frontend edge delivery paired with managed backend and cloud compute.", projectSlugs: ["intellihr", "worknest", "bambifound", "betahouse", "zura-crm", "btc-transaction-generator", "twitterplus"] },
+  { id: "cloud", name: "Vercel · Netlify · Render · GH Pages", group: "Tools", tier: "core", usage: "Static & frontend edge delivery paired with managed backend and cloud compute.", projectSlugs: ["intellihr", "otcbook", "worknest", "bambifound", "betahouse", "zura-crm", "btc-transaction-generator", "twitterplus"] },
   { id: "api-qa", name: "Postman & Swagger / OpenAPI", group: "Tools", tier: "core", usage: "API contract testing, auth verification, and clear endpoint specs.", projectSlugs: ["zura-crm", "twitterplus"] },
 ];
 

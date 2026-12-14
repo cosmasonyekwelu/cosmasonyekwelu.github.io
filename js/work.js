@@ -9,7 +9,12 @@
 import { PROJECT_FILTERS, PROJECTS } from "../data.js";
 import { getMarketState, subscribeMarket } from "./market.js";
 import { renderVisualPlate } from "./plates.js";
-import { escapeHtml, handleFocusTrap, prefersReducedMotion } from "./utils.js";
+import {
+  escapeHtml,
+  handleFocusTrap,
+  prefersReducedMotion,
+  setBackgroundInert,
+} from "./utils.js";
 
 const INITIAL_VISIBLE_COUNT = 6;
 
@@ -111,10 +116,10 @@ export function initWork() {
       typeof document.startViewTransition === "function" &&
       !prefersReducedMotion()
     ) {
-      document.startViewTransition(() => callback());
-    } else {
-      callback();
+      return document.startViewTransition(() => callback());
     }
+    callback();
+    return null;
   }
 
   function renderFilterBar() {
@@ -317,9 +322,10 @@ export function initWork() {
     overlayContent.innerHTML = `
       <header>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;margin-bottom:0.65rem">
-          ${project.featured ? `<span class="badge badge-featured">★ FEATURED AI AUTOMATION</span>` : ""}
+          ${project.featured ? `<span class="badge badge-featured">★ FEATURED PROJECT</span>` : ""}
           ${project.isTeamProject ? `<span class="badge badge-team">TEAM PROJECT</span>` : ""}
           ${(project.categoryTags || [])
+            .filter((tag) => !(project.isTeamProject && tag === "Team Project"))
             .map((tag) => `<span class="chip">${escapeHtml(tag)}</span>`)
             .join("")}
         </div>
@@ -416,19 +422,30 @@ export function initWork() {
     openSlug = slug;
     activeSlug = slug;
 
-    runWithTransition(() => {
+    const transition = runWithTransition(() => {
       renderOverlayContent(project);
       overlay.classList.add("is-open");
       overlay.setAttribute("aria-hidden", "false");
       overlay.scrollTop = 0;
       document.body.style.overflow = "hidden";
+      setBackgroundInert(true);
     });
 
     if (pushHash && window.location.hash !== `#${slug}`) {
       window.history.pushState({ caseSlug: slug }, "", `#${slug}`);
     }
 
-    window.setTimeout(() => closeOverlayBtn?.focus(), 40);
+    const focusClose = () => {
+      window.requestAnimationFrame(() => {
+        closeOverlayBtn?.focus({ preventScroll: true });
+      });
+    };
+
+    if (transition?.updateCallbackDone) {
+      transition.updateCallbackDone.then(focusClose).catch(focusClose);
+    } else {
+      focusClose();
+    }
   }
 
   function closeCase(updateHistory = true) {
@@ -439,6 +456,7 @@ export function initWork() {
       overlay.classList.remove("is-open");
       overlay.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
+      setBackgroundInert(false);
     });
 
     if (updateHistory && findProject(window.location.hash.replace(/^#/, ""))) {
